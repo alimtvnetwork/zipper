@@ -1,0 +1,11 @@
+{
+  "UncompressWithDefaults": {
+    "PathConfig": {
+      "SourcePath": "",
+      "Destination": {
+        "PrefixDir": "",
+        "OutputDir": ""
+      }
+    }
+  }
+}
