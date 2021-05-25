@@ -1,0 +1,10 @@
+module gitlab.com/evatix-go/zipper
+
+go 1.15
+
+require (
+	github.com/mholt/archiver/v3 v3.5.0
+	gitlab.com/evatix-go/core v0.4.0
+	gitlab.com/evatix-go/errorwrapper v0.4.8
+	gitlab.com/evatix-go/pathhelper v0.0.9
+)
