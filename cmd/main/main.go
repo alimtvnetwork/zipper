@@ -10,6 +10,7 @@ import (
 func main() {
 	fmt.Println("Hello World")
 	// zipArchive()
+	// zipExtract()
 	// zipUnArchive()
 
 	// tarArchive()
@@ -20,6 +21,7 @@ func main() {
 
 	// tarXZArchive()
 	// tarXZUnArchive()
+
 }
 
 func bz2Compress(in io.Reader, out io.Writer) {
@@ -89,9 +91,21 @@ func tarUnArchive() {
 func zipArchive() {
 	zip := archiver.NewZip()
 	zip.CompressionLevel = 0
-	err := zip.Archive([]string{"./assets", "./go.mod"}, "test.zip")
+	err := zip.Archive([]string{"Uncompress.go", "Compress.go", "makefile"}, "test.zip")
 	if err != nil {
 		panic(err)
+	}
+}
+
+func zipExtract() {
+	zip := archiver.NewZip()
+	srcFiles := []string{"Uncompress.go"}
+
+	for _, src := range srcFiles {
+		err := zip.Extract("test.zip", src, "./output")
+		if err != nil {
+			panic(err)
+		}
 	}
 }
 

@@ -22,15 +22,15 @@ func ListFiles(listFiles *zipperformats.ListFiles) *errstr.Collection {
 	}
 
 	switch listFiles.Options.Format {
-	case compressformats.Zip.String():
+	case compressformats.Zip:
 		return zipListFiles(listFiles)
-	case compressformats.Tar.String():
+	case compressformats.Tar:
 		return tarListFiles(listFiles)
-	case compressformats.TarGZ.String():
+	case compressformats.TarGZ:
 		return tarGZListFiles(listFiles)
-	case compressformats.TarXZ.String():
+	case compressformats.TarXZ:
 		return tarXZListFiles(listFiles)
-	case compressformats.TarBz2.String():
+	case compressformats.TarBz2:
 		return tarBz2ListFiles(listFiles)
 	default:
 		msg := msgtype.RangeNotMeet(

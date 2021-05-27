@@ -18,15 +18,15 @@ func Uncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper {
 	}
 
 	switch uncompress.Options.Format {
-	case compressformats.Zip.String():
+	case compressformats.Zip:
 		return zipUncompress(uncompress)
-	case compressformats.Tar.String():
+	case compressformats.Tar:
 		return tarUncompress(uncompress)
-	case compressformats.TarGZ.String():
+	case compressformats.TarGZ:
 		return tarGZUncompress(uncompress)
-	case compressformats.TarXZ.String():
+	case compressformats.TarXZ:
 		return tarXZUncompress(uncompress)
-	case compressformats.TarBz2.String():
+	case compressformats.TarBz2:
 		return tarBz2Uncompress(uncompress)
 	default:
 		msg := msgtype.RangeNotMeet(
@@ -43,7 +43,6 @@ func Uncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper {
 
 func zipUncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper {
 	zip := archiver.Zip{
-		CompressionLevel:       uncompress.Options.CompressionLevel,
 		OverwriteExisting:      uncompress.Overwrite.IsForceWrite,
 		MkdirAll:               uncompress.RawConfig.IsMkdirAll,
 		SelectiveCompression:   uncompress.RawConfig.IsSelectiveCompression,
@@ -101,8 +100,7 @@ func tarUncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper {
 
 func tarGZUncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper {
 	tarGZ := archiver.TarGz{
-		CompressionLevel: uncompress.Options.CompressionLevel,
-		SingleThreaded:   uncompress.RawConfig.IsSingleThreadedCompress,
+		SingleThreaded: uncompress.RawConfig.IsSingleThreadedCompress,
 	}
 
 	err := tarGZ.Unarchive(
@@ -147,9 +145,7 @@ func tarXZUncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper
 }
 
 func tarBz2Uncompress(uncompress *zipperformats.Uncompress) *errorwrapper.Wrapper {
-	tarBz2 := archiver.TarBz2{
-		CompressionLevel: uncompress.Options.CompressionLevel,
-	}
+	tarBz2 := archiver.TarBz2{}
 
 	err := tarBz2.Unarchive(
 		uncompress.PathConfig.SourcePath,

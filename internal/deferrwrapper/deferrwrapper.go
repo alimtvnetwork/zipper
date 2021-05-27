@@ -15,13 +15,17 @@ var (
 		errtype.Execution,
 		"Archive Uncompress Failed ",
 	)
+	ArchiveFilesExtract = errnew.MessagesPtr(
+		errtype.Execution,
+		"Archive Files Extract Failed ",
+	)
 	NotSupportedFormat = errnew.MessagesPtr(
 		errtype.NotSupportedOption,
 		"Archive Format Not Supported",
 	)
 	Listing = errnew.MessagesPtr(
-		errtype.FatalError, // need better type
-		"Listing Error",
+		errtype.ReadFailed, // need better type
+		"Archive File Listing Issue",
 	)
 	InvalidInput = errnew.MessagesPtr(errtype.InvalidInput)
 )
