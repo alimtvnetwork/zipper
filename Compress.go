@@ -18,15 +18,15 @@ func Compress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 	}
 
 	switch compress.Options.Format {
-	case compressformats.Zip.String():
+	case compressformats.Zip:
 		return zipCompress(compress)
-	case compressformats.Tar.String():
+	case compressformats.Tar:
 		return tarCompress(compress)
-	case compressformats.TarGZ.String():
+	case compressformats.TarGZ:
 		return tarGZCompress(compress)
-	case compressformats.TarXZ.String():
+	case compressformats.TarXZ:
 		return tarXZCompress(compress)
-	case compressformats.TarBz2.String():
+	case compressformats.TarBz2:
 		return tarBz2Compress(compress)
 	default:
 		msg := msgtype.RangeNotMeet(
@@ -43,7 +43,7 @@ func Compress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 
 func tarBz2Compress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 	tarBz2 := archiver.TarBz2{
-		CompressionLevel: compress.Options.CompressionLevel,
+		CompressionLevel: compress.Options.CompressionLevel.Int(),
 	}
 
 	err := tarBz2.Archive(
@@ -89,7 +89,7 @@ func tarXZCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 
 func tarGZCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 	tarGZ := archiver.TarGz{
-		CompressionLevel: compress.Options.CompressionLevel,
+		CompressionLevel: compress.Options.CompressionLevel.Int(),
 		SingleThreaded:   compress.RawConfig.IsSingleThreadedCompress,
 	}
 
@@ -142,7 +142,7 @@ func tarCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 
 func zipCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 	zip := archiver.Zip{
-		CompressionLevel:       compress.Options.CompressionLevel,
+		CompressionLevel:       compress.Options.CompressionLevel.Int(),
 		OverwriteExisting:      compress.Overwrite.IsForceWrite,
 		MkdirAll:               compress.RawConfig.IsMkdirAll,
 		SelectiveCompression:   compress.RawConfig.IsSelectiveCompression,
