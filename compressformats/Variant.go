@@ -2,6 +2,7 @@ package compressformats
 
 import (
 	"gitlab.com/evatix-go/core/coredata/corejson"
+	"gitlab.com/evatix-go/core/coreinterface"
 )
 
 type Variant byte
@@ -66,21 +67,60 @@ func Max() Variant {
 	return TarBz2
 }
 
+func (v Variant) Name() string {
+	return BasicEnumImpl.ToEnumString(v.Value())
+}
+
+func (v Variant) ToNumberString() string {
+	return BasicEnumImpl.ToNumberString(v.Value())
+}
+
+func (v Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsBinder {
+	return &v
+}
+
+func (v Variant) UnmarshallEnumToValue(jsonUnmarshallingValue []byte) (byte, error) {
+	return BasicEnumImpl.UnmarshallEnumToValue(jsonUnmarshallingValue)
+}
+
+func (v Variant) MaxByte() byte {
+	return BasicEnumImpl.Max()
+}
+
+func (v Variant) MinByte() byte {
+	return BasicEnumImpl.Min()
+}
+
+func (v Variant) ValueByte() byte {
+	return v.Value()
+}
+
+func (v Variant) RangesByte() []byte {
+	return v.RangesByte()
+}
+
 func Ranges() []string {
 	return ranges[:]
 }
 
 func (v *Variant) UnmarshalJSON(data []byte) error {
-	converted := rangesMap[string(data)]
-	*v = converted
+	val, err := BasicEnumImpl.UnmarshallEnumToValue(data)
 
-	return nil
+	if err == nil {
+		*v = Variant(val)
+	}
+
+	return err
 }
 
 func (v *Variant) MarshalJSON() ([]byte, error) {
-	return []byte(v.String()), nil
+	return BasicEnumImpl.ToEnumJsonBytes(v.Value()), nil
 }
 
 func (v *Variant) AsJsonMarshaller() corejson.JsonMarshaller {
+	return v
+}
+
+func (v *Variant) AsBasicByteEnumContractsBinder() coreinterface.BasicByteEnumContractsBinder {
 	return v
 }
