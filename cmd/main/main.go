@@ -1,14 +1,13 @@
 package main
 
 import (
-	"fmt"
 	"io"
 
 	"github.com/mholt/archiver/v3"
 )
 
 func main() {
-	fmt.Println("Hello World")
+	// fmt.Println("Hello World")
 	// zipArchive()
 	// zipExtract()
 	// zipUnArchive()
