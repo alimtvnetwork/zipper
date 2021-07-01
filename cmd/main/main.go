@@ -1,9 +1,16 @@
 package main
 
 import (
+	"encoding/json"
+	"fmt"
 	"io"
+	"io/ioutil"
+	"os"
 
 	"github.com/mholt/archiver/v3"
+
+	"gitlab.com/evatix-go/zipper"
+	"gitlab.com/evatix-go/zipper/zipperformats"
 )
 
 func main() {
@@ -21,6 +28,30 @@ func main() {
 	// tarXZArchive()
 	// tarXZUnArchive()
 
+	compressTest()
+}
+
+func compressTest() {
+	jsonFile, err := os.Open("assets/json-formats/Compress.json")
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println("Successfully Opened Compress.json")
+
+	defer jsonFile.Close()
+
+	byteValue, _ := ioutil.ReadAll(jsonFile)
+
+	var result zipperformats.Compress
+	errUnmarshal := json.Unmarshal(byteValue, &result)
+	if errUnmarshal != nil {
+		panic(errUnmarshal)
+	}
+
+	fmt.Println(result)
+	errW := zipper.Compress(&result)
+	errW.HandleError()
 }
 
 func bz2Compress(in io.Reader, out io.Writer) {
