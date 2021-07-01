@@ -10,50 +10,50 @@ import (
 type Variant int8
 
 const (
-	Best Variant = iota
-	Default
+	Default Variant = iota
+	Best
 	Fast
 	NoCompression
 )
 
 var ranges = [...]int8{
-	Best:          9,
 	Default:       -1,
+	Best:          9,
 	Fast:          1,
 	NoCompression: 0,
 }
 
 var rangesMap = map[int8]Variant{
-	9:  Best,
 	-1: Default,
+	9:  Best,
 	1:  Fast,
 	0:  NoCompression,
 }
 
 var stringRanges = [...]string{
-	Best:          "Best",
 	Default:       "Default",
+	Best:          "Best",
 	Fast:          "Fast",
 	NoCompression: "NoCompression",
 }
 
 var stringRangesMap = map[string]Variant{
-	"Best":          Best,
 	"Default":       Default,
+	"Best":          Best,
 	"Fast":          Fast,
 	"NoCompression": NoCompression,
 }
 
 var flateRanges = [...]int8{
-	Best:          flate.BestCompression,
 	Default:       flate.DefaultCompression,
+	Best:          flate.BestCompression,
 	Fast:          flate.BestSpeed,
 	NoCompression: flate.NoCompression,
 }
 
 var flateRangesMap = map[int8]Variant{
-	flate.BestCompression:    Best,
 	flate.DefaultCompression: Default,
+	flate.BestCompression:    Best,
 	flate.BestSpeed:          Fast,
 	flate.NoCompression:      NoCompression,
 }

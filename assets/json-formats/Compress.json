@@ -1,29 +1,27 @@
 {
-  "Compress": {
-    "PathConfig": {
-      "SourcePaths": [
-        ""
-      ],
-      "Destination": {
-        "PrefixDir": "",
-        "OutputDir": ""
-      }
-    },
-    "Options": {
-      "CompressionLevel": 0,
-      "Format": ""
-    },
-    "Overwrite": {
-      "IsForceWrite": true,
-      "IsSkipOnExistFiles": true
-    },
-    "RawConfig": {
-      "IsContinueOnError": true,
-      "IsSelectiveCompression ": true,
-      "IsMkdirAll": true,
-      "IsImplicitTopLevelFolder": true,
-      "StripComponents": 0,
-      "IsSingleThreadedCompress": true
+  "PathConfig": {
+    "SourcePaths": [
+      "assets"
+    ],
+    "Destination": {
+      "PrefixDir": ".",
+      "OutputDir": "abc.zip"
     }
+  },
+  "Options": {
+    "CompressionLevel": "Default",
+    "Format": "Zip"
+  },
+  "Overwrite": {
+    "IsForceWrite": true,
+    "IsSkipOnExistFiles": true
+  },
+  "RawConfig": {
+    "IsContinueOnError": true,
+    "IsSelectiveCompression ": true,
+    "IsMkdirAll": true,
+    "IsImplicitTopLevelFolder": true,
+    "StripComponents": 0,
+    "IsSingleThreadedCompress": true
   }
 }
