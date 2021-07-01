@@ -5,12 +5,12 @@
     ],
     "Destination": {
       "PrefixDir": ".",
-      "OutputDir": "abc.tar"
+      "OutputDir": "abc.zip"
     }
   },
   "Options": {
     "CompressionLevel": "Default",
-    "Format": "Tar"
+    "Format": "Zip"
   },
   "Overwrite": {
     "IsForceWrite": true,
