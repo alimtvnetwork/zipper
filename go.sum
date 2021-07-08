@@ -37,10 +37,10 @@ github.com/xi2/xz v0.0.0-20171230120015-48954b6210f8 h1:nIPpBwaJSVYIxUFsDv3M8ofm
 github.com/xi2/xz v0.0.0-20171230120015-48954b6210f8/go.mod h1:HUYIGzjTL3rfEspMxjDjgmT5uz5wzYJKVo23qUhYTos=
 gitlab.com/evatix-go/core v0.6.7 h1:5lwEc2nnOK3WWF9+LryVFDFdlO7qKAFYn3M27E1LtX4=
 gitlab.com/evatix-go/core v0.6.7/go.mod h1:G7BOPeHPdS3kpY7NhTbzdX15sL/7RcBTlLFsy3KqSr0=
-gitlab.com/evatix-go/errorwrapper v0.6.9 h1:L1wEVoJiLNIFDvvXOabLO2AnJGIIZhIJRTp/fK9ox40=
-gitlab.com/evatix-go/errorwrapper v0.6.9/go.mod h1:3THm98fjl1lpjHXENQJtMcZocok7wKGUIkdqNOWRUzU=
-gitlab.com/evatix-go/pathhelper v0.2.3 h1:ns9btKmzJjnG/bFqcLTAwWwSHrMAkLrQmmtFQoSebHM=
-gitlab.com/evatix-go/pathhelper v0.2.3/go.mod h1:WpvnCthPObghxAohg0CqG1+wROrW/1xltmRweBachos=
+gitlab.com/evatix-go/errorwrapper v0.7.0 h1:Eqggh8NWjVp6kbLJXZpXtYZe0Q9PEE4xbTVtnrAn6r0=
+gitlab.com/evatix-go/errorwrapper v0.7.0/go.mod h1:3THm98fjl1lpjHXENQJtMcZocok7wKGUIkdqNOWRUzU=
+gitlab.com/evatix-go/pathhelper v0.2.5 h1:00QMDwQZ7Hl8RihuK7txLNM6CLNfZJwmNmCSVok9ryA=
+gitlab.com/evatix-go/pathhelper v0.2.5/go.mod h1:axzkuc+Zb+GAGiBJOR3m5Vetb0JWSI3PicIQ128iCZU=
 golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=
 golang.org/x/net v0.0.0-20190311183353-d8887717615a/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
 golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
