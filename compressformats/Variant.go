@@ -80,7 +80,9 @@ func (v Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsBi
 }
 
 func (v Variant) UnmarshallEnumToValue(jsonUnmarshallingValue []byte) (byte, error) {
-	return BasicEnumImpl.UnmarshallEnumToValue(jsonUnmarshallingValue)
+	return BasicEnumImpl.UnmarshallToValue(
+		false,
+		jsonUnmarshallingValue)
 }
 
 func (v Variant) MaxByte() byte {
@@ -104,7 +106,7 @@ func Ranges() []string {
 }
 
 func (v *Variant) UnmarshalJSON(data []byte) error {
-	val, err := BasicEnumImpl.UnmarshallEnumToValue(data)
+	val, err := v.UnmarshallEnumToValue(data)
 
 	if err == nil {
 		*v = Variant(val)

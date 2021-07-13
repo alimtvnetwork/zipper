@@ -122,8 +122,17 @@ func (v *Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsB
 	return v
 }
 
+
+func (v Variant) UnmarshallEnumToValueInt8(jsonUnmarshallingValue []byte) (int8, error) {
+	return BasicEnumImpl.UnmarshallToValue(
+		true,
+		jsonUnmarshallingValue)
+}
+
 func (v Variant) UnmarshallEnumToValue(jsonUnmarshallingValue []byte) (int8, error) {
-	return BasicEnumImpl.UnmarshallEnumToValue(jsonUnmarshallingValue)
+	return  BasicEnumImpl.UnmarshallToValue(
+		true,
+		jsonUnmarshallingValue)
 }
 
 func (v Variant) MaxInt8() int8 {
@@ -135,7 +144,7 @@ func (v Variant) MinInt8() int8 {
 }
 
 func (v *Variant) UnmarshalJSON(data []byte) error {
-	val, err := BasicEnumImpl.UnmarshallEnumToValue(data)
+	val, err := v.UnmarshallEnumToValue(data)
 
 	if err == nil {
 		*v = Variant(val)
