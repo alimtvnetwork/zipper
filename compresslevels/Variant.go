@@ -122,7 +122,6 @@ func (v *Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsB
 	return v
 }
 
-
 func (v Variant) UnmarshallEnumToValueInt8(jsonUnmarshallingValue []byte) (int8, error) {
 	return BasicEnumImpl.UnmarshallToValue(
 		true,
@@ -130,7 +129,7 @@ func (v Variant) UnmarshallEnumToValueInt8(jsonUnmarshallingValue []byte) (int8,
 }
 
 func (v Variant) UnmarshallEnumToValue(jsonUnmarshallingValue []byte) (int8, error) {
-	return  BasicEnumImpl.UnmarshallToValue(
+	return BasicEnumImpl.UnmarshallToValue(
 		true,
 		jsonUnmarshallingValue)
 }

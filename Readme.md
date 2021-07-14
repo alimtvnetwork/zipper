@@ -1,7 +1,9 @@
 <!-- ![Use Package logo](UseLogo) -->
 
 # Zipper Intro
+
 zipper package executes zipping related functionalities
+
 ## Git Clone
 
 `git clone https://gitlab.com/evatix-go/zipper.git`
@@ -26,7 +28,7 @@ zipper package executes zipping related functionalities
 - Update git to 2.29
 - Enable go modules. (Windows : `go env -w GO111MODULE=on`, Unix : `export GO111MODULE=on`)
 - Add `gitlab.com/evatix-go` to go env private
-  
+
 To set for Windows:
 
 `go env -w GOPRIVATE=[AddExistingOnes;]gitlab.com/evatix-go`
@@ -36,6 +38,7 @@ To set for Unix:
 `expoort GOPRIVATE=[AddExistingOnes;]gitlab.com/evatix-go`
 
 ## Why `zipper`
+
 To zip/unzip files and folders
 
 ## Examples
@@ -47,13 +50,17 @@ To zip/unzip files and folders
 - [Archiver](https://github.com/mholt/archiver)
 
 ## Links
+
 - [GitMind](https://gitmind.com/app/doc/83bfe6b653e44a685f6db18e182733f0)
+
 ## Issues
 
 - [Create your issues](https://gitlab.com/evatix-go/zipper/-/issues)
 
 ## Notes
+
 - N/A
+
 ## Contributors
 
 ## License
