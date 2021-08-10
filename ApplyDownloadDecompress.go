@@ -13,23 +13,33 @@ func ApplyDownloadDecompress(
 	downloadDecompress *zipperinsfmt.DownloadDecompress,
 	errCollection *errwrappers.Collection,
 ) bool {
+	if downloadDecompress == nil {
+		return true
+	}
+
 	stateTracker := errCollection.StateTracker()
 
-	downloadErr := downloadinsexec.Apply(downloadDecompress.Download)
-	errCollection.AddWrapperPtr(downloadErr)
+	if downloadDecompress.HasDownload() {
+		downloadErr := downloadinsexec.Apply(downloadDecompress.Download)
+		errCollection.AddWrapperPtr(downloadErr)
+	}
 
-	decompressErr := ApplyDecompress(downloadDecompress.Decompress)
-	errCollection.AddWrapperPtr(decompressErr)
+	ApplyDecompressUsingErrCollection(
+		errCollection,
+		downloadDecompress.Decompress)
 
-	copyPathErr := copyinsexec.Apply(&downloadDecompress.CopyPath)
-	errCollection.AddWrapperPtr(copyPathErr)
+	if downloadDecompress.HasCopyPath() {
+		copyPathErr := copyinsexec.Apply(downloadDecompress.CopyPath)
+		errCollection.AddWrapperPtr(copyPathErr)
+	}
 
-	pathModifierErrCollections := pathmodifier.Apply(
-		true,
-		downloadDecompress.PathModifiersApply,
-	)
-
-	errCollection.AddCollections(pathModifierErrCollections)
+	if downloadDecompress.HasPathModifiersApply() {
+		pathmodifier.ApplyBaseUsingErrorCollection(
+			false,
+			errCollection,
+			&downloadDecompress.BasePathModifiersApply,
+		)
+	}
 
 	return stateTracker.IsSuccess()
 }
