@@ -3,39 +3,35 @@ package compresstestwrappers
 import (
 	"gitlab.com/evatix-go/zipper/compressformats"
 	"gitlab.com/evatix-go/zipper/compresslevels"
-	"gitlab.com/evatix-go/zipper/zipperformats"
+	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
-func getCompressZipArray() *[]*zipperformats.Compress {
-	compressArray := []*zipperformats.Compress{
+func getCompressZipArray() *[]*zipperinsfmt.Compress {
+	compressArray := []*zipperinsfmt.Compress{
 		{
-			PathConfig: &zipperformats.PathConfig{
-				SourcePaths: []string{
-					"./assets/json-formats/Compress.json",
-					"./assets/json-formats/Uncompress.json",
-				},
-				Destination: &zipperformats.Destination{
-					PrefixDir: "./temp",
-					OutputDir: "assets1.zip",
-				},
+			SourcePaths: []string{
+				"./assets/json-formats/Compress.json",
+				"./assets/json-formats/Decompress.json",
 			},
-			Options: &zipperformats.Options{
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "./temp",
+				OutputDir: "assets1.zip",
+			},
+			Options: &zipperinsfmt.Options{
 				Format:           compressformats.Zip,
 				CompressionLevel: compresslevels.Best,
 			},
 		},
 		{
-			PathConfig: &zipperformats.PathConfig{
-				SourcePaths: []string{
-					"./assets/json-formats/Compress.json",
-					"./assets/json-formats/Uncompress.json",
-				},
-				Destination: &zipperformats.Destination{
-					PrefixDir: "./temp",
-					OutputDir: "assets2.zip",
-				},
+			SourcePaths: []string{
+				"./assets/json-formats/Compress.json",
+				"./assets/json-formats/Decompress.json",
 			},
-			Options: &zipperformats.Options{
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "./temp",
+				OutputDir: "assets2.zip",
+			},
+			Options: &zipperinsfmt.Options{
 				Format:           compressformats.Zip,
 				CompressionLevel: compresslevels.Fast,
 			},
@@ -45,20 +41,18 @@ func getCompressZipArray() *[]*zipperformats.Compress {
 	return &compressArray
 }
 
-func getCompressTarArray() *[]*zipperformats.Compress {
-	compressArray := []*zipperformats.Compress{
+func getCompressTarArray() *[]*zipperinsfmt.Compress {
+	compressArray := []*zipperinsfmt.Compress{
 		{
-			PathConfig: &zipperformats.PathConfig{
-				SourcePaths: []string{
-					"./assets/json-formats/Compress.json",
-					"./assets/json-formats/Uncompress.json",
-				},
-				Destination: &zipperformats.Destination{
-					PrefixDir: "./temp",
-					OutputDir: "assets1.tar",
-				},
+			SourcePaths: []string{
+				"./assets/json-formats/Compress.json",
+				"./assets/json-formats/Decompress.json",
 			},
-			Options: &zipperformats.Options{
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "./temp",
+				OutputDir: "assets1.tar",
+			},
+			Options: &zipperinsfmt.Options{
 				Format: compressformats.Tar,
 			},
 		},
@@ -67,20 +61,18 @@ func getCompressTarArray() *[]*zipperformats.Compress {
 	return &compressArray
 }
 
-func getCompressTarXZArray() *[]*zipperformats.Compress {
-	compressArray := []*zipperformats.Compress{
+func getCompressTarXZArray() *[]*zipperinsfmt.Compress {
+	compressArray := []*zipperinsfmt.Compress{
 		{
-			PathConfig: &zipperformats.PathConfig{
-				SourcePaths: []string{
-					"./assets/json-formats/Compress.json",
-					"./assets/json-formats/Uncompress.json",
-				},
-				Destination: &zipperformats.Destination{
-					PrefixDir: "./temp",
-					OutputDir: "assets1.tar.xz",
-				},
+			SourcePaths: []string{
+				"./assets/json-formats/Compress.json",
+				"./assets/json-formats/Decompress.json",
 			},
-			Options: &zipperformats.Options{
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "./temp",
+				OutputDir: "assets1.tar.xz",
+			},
+			Options: &zipperinsfmt.Options{
 				Format: compressformats.TarXZ,
 			},
 		},
@@ -89,20 +81,18 @@ func getCompressTarXZArray() *[]*zipperformats.Compress {
 	return &compressArray
 }
 
-func getCompressTarGZArray() *[]*zipperformats.Compress {
-	compressArray := []*zipperformats.Compress{
+func getCompressTarGZArray() *[]*zipperinsfmt.Compress {
+	compressArray := []*zipperinsfmt.Compress{
 		{
-			PathConfig: &zipperformats.PathConfig{
-				SourcePaths: []string{
-					"./assets/json-formats/Compress.json",
-					"./assets/json-formats/Uncompress.json",
-				},
-				Destination: &zipperformats.Destination{
-					PrefixDir: "./temp",
-					OutputDir: "assets1.tar.gz",
-				},
+			SourcePaths: []string{
+				"./assets/json-formats/Compress.json",
+				"./assets/json-formats/Decompress.json",
 			},
-			Options: &zipperformats.Options{
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "./temp",
+				OutputDir: "assets1.tar.gz",
+			},
+			Options: &zipperinsfmt.Options{
 				Format: compressformats.TarGZ,
 			},
 		},
@@ -111,20 +101,18 @@ func getCompressTarGZArray() *[]*zipperformats.Compress {
 	return &compressArray
 }
 
-func getCompressTarBz2Array() *[]*zipperformats.Compress {
-	compressArray := []*zipperformats.Compress{
+func getCompressTarBz2Array() *[]*zipperinsfmt.Compress {
+	compressArray := []*zipperinsfmt.Compress{
 		{
-			PathConfig: &zipperformats.PathConfig{
-				SourcePaths: []string{
-					"./assets/json-formats/Compress.json",
-					"./assets/json-formats/Uncompress.json",
-				},
-				Destination: &zipperformats.Destination{
-					PrefixDir: "./temp",
-					OutputDir: "assets1.tar.bz2",
-				},
+			SourcePaths: []string{
+				"./assets/json-formats/Compress.json",
+				"./assets/json-formats/Decompress.json",
 			},
-			Options: &zipperformats.Options{
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "./temp",
+				OutputDir: "assets1.tar.bz2",
+			},
+			Options: &zipperinsfmt.Options{
 				Format: compressformats.TarBz2,
 			},
 		},

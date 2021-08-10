@@ -7,13 +7,13 @@ import (
 	"gitlab.com/evatix-go/core/msgtype"
 	"gitlab.com/evatix-go/errorwrapper/errdata/errstr"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
+	"gitlab.com/evatix-go/errorwrapper/errtype"
 
 	"gitlab.com/evatix-go/zipper/compressformats"
-	"gitlab.com/evatix-go/zipper/internal/deferrwrapper"
-	"gitlab.com/evatix-go/zipper/zipperformats"
+	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
-func ListFiles(listFiles *zipperformats.ListFiles) *errstr.Collection {
+func ApplyListFiles(listFiles *zipperinsfmt.ListFiles) *errstr.Collection {
 	if listFiles.IsInvalid() {
 		return &errstr.Collection{
 			Collection:   nil,
@@ -42,16 +42,16 @@ func ListFiles(listFiles *zipperformats.ListFiles) *errstr.Collection {
 
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: deferrwrapper.NotSupportedFormat.
-				ConcatNewMessage(msg),
+			ErrorWrapper: errnew.MessagesPtr(
+				errtype.NotSupportedOption, msg),
 		}
 	}
 }
 
-func zipListFiles(files *zipperformats.ListFiles) *errstr.Collection {
+func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
 	err := archiver.DefaultZip.Walk(
-		files.PathConfig.SourcePath,
+		files.SourcePath,
 		func(f archiver.File) error {
 			strCollection.Add(f.Name())
 			return nil
@@ -60,11 +60,11 @@ func zipListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: deferrwrapper.Listing.
-				ConcatNewMessage(
-					"ListFiles -> listing of zip failed.\n" +
-						files.String(),
-				),
+			ErrorWrapper: errnew.MessagesPtr(
+				errtype.FileAccess,
+				"ApplyListFiles -> listing of zip failed.\n"+
+					files.String(),
+			),
 		}
 	}
 
@@ -74,10 +74,10 @@ func zipListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	}
 }
 
-func tarListFiles(files *zipperformats.ListFiles) *errstr.Collection {
+func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTar.Walk(
-		files.PathConfig.SourcePath,
+		files.SourcePath,
 		func(f archiver.File) error {
 			strCollection.Add(f.Name())
 			return nil
@@ -86,11 +86,11 @@ func tarListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: deferrwrapper.Listing.
-				ConcatNewMessage(
-					"ListFiles -> listing of tar failed.\n" +
-						files.String(),
-				),
+			ErrorWrapper: errnew.MessagesPtr(
+				errtype.FileAccess,
+				"ApplyListFiles -> listing of tar failed.\n"+
+					files.String(),
+			),
 		}
 	}
 
@@ -100,10 +100,10 @@ func tarListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	}
 }
 
-func tarGZListFiles(files *zipperformats.ListFiles) *errstr.Collection {
+func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarGz.Walk(
-		files.PathConfig.SourcePath,
+		files.SourcePath,
 		func(f archiver.File) error {
 			strCollection.Add(f.Name())
 			return nil
@@ -112,11 +112,11 @@ func tarGZListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: deferrwrapper.Listing.
-				ConcatNewMessage(
-					"ListFiles -> listing of tar.gz failed.\n" +
-						files.String(),
-				),
+			ErrorWrapper: errnew.MessagesPtr(
+				errtype.FileAccess,
+				"ApplyListFiles -> listing of tar.gz failed.\n"+
+					files.String(),
+			),
 		}
 	}
 
@@ -126,10 +126,10 @@ func tarGZListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	}
 }
 
-func tarXZListFiles(files *zipperformats.ListFiles) *errstr.Collection {
+func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarXz.Walk(
-		files.PathConfig.SourcePath,
+		files.SourcePath,
 		func(f archiver.File) error {
 			strCollection.Add(f.Name())
 			return nil
@@ -138,11 +138,11 @@ func tarXZListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: deferrwrapper.Listing.
-				ConcatNewMessage(
-					"ListFiles -> listing of tar.xz failed.\n" +
-						files.String(),
-				),
+			ErrorWrapper: errnew.MessagesPtr(
+				errtype.FileAccess,
+				"ApplyListFiles -> listing of tar.xz failed.\n"+
+					files.String(),
+			),
 		}
 	}
 
@@ -152,10 +152,10 @@ func tarXZListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	}
 }
 
-func tarBz2ListFiles(files *zipperformats.ListFiles) *errstr.Collection {
+func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarBz2.Walk(
-		files.PathConfig.SourcePath,
+		files.SourcePath,
 		func(f archiver.File) error {
 			strCollection.Add(f.Name())
 			return nil
@@ -164,11 +164,11 @@ func tarBz2ListFiles(files *zipperformats.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: deferrwrapper.Listing.
-				ConcatNewMessage(
-					"ListFiles -> listing of tar.bz2 failed.\n" +
-						files.String(),
-				),
+			ErrorWrapper: errnew.MessagesPtr(
+				errtype.FileAccess,
+				"ApplyListFiles -> listing of tar.bz2 failed.\n"+
+					files.String(),
+			),
 		}
 	}
 

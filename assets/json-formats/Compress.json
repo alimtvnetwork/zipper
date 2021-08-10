@@ -1,12 +1,10 @@
 {
-  "PathConfig": {
-    "SourcePaths": [
-      "assets"
-    ],
-    "Destination": {
-      "PrefixDir": ".",
-      "OutputDir": "abc.zip"
-    }
+  "SourcePaths": [
+    "assets"
+  ],
+  "Destination": {
+    "PrefixDir": ".",
+    "OutputDir": "abc.zip"
   },
   "Options": {
     "CompressionLevel": "Default",

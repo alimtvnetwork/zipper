@@ -17,7 +17,7 @@ import (
 func Test_Compress_Skip_OverWrite(t *testing.T) {
 	var beforeModifyChecksumHashes []string
 	var afterModifyChecksumHashes []string
-	var uncompressedChecksumHashes []string
+	var decompressedChecksumHashes []string
 	var changedFileHash string
 	for _, testCase := range compresstestwrappers.CompressTestCases {
 		Convey("Skip If Exist : "+testCase.PackageName+"->"+testCase.MethodName+"->"+testCase.CaseHeader, t, func() {
@@ -25,20 +25,20 @@ func Test_Compress_Skip_OverWrite(t *testing.T) {
 				if (compress.Options.Format == compressformats.Zip ||
 					compress.Options.Format == compressformats.Tar) &&
 					compress.Overwrite.IsSkipOnExistFiles {
-					Convey("Compress", func() {
-						compressErrWrapper := zipper.Compress(compress)
+					Convey("ApplyCompress", func() {
+						compressErrWrapper := zipper.ApplyCompress(compress)
 						So(compressErrWrapper.HasError(), ShouldNotEqual, true)
 					})
 
 					Convey("CheckSum Of Source", func() {
-						results := multipleFilesMd5Array(compress.PathConfig.SourcePaths)
+						results := multipleFilesMd5Array(compress.SourcePaths)
 
 						beforeModifyChecksumHashes = *results.Items()
 					})
 
 					Convey("Modify & Store Changed File Hash", func() {
-						compress.PathConfig.SourcePaths = append(
-							compress.PathConfig.SourcePaths,
+						compress.SourcePaths = append(
+							compress.SourcePaths,
 							ReadMe,
 						)
 
@@ -47,31 +47,31 @@ func Test_Compress_Skip_OverWrite(t *testing.T) {
 						changedFileHash = result.Value
 
 						results := multipleFilesMd5Array(
-							compress.PathConfig.SourcePaths,
+							compress.SourcePaths,
 						)
 
 						afterModifyChecksumHashes = *results.Items()
 					})
 
-					Convey("Uncompressing with defaults", func() {
-						uncompress := prepareUncompressWithDefaultsFromCompress(compress)
-						uncompressErrWrapper := zipper.UnompressWithDefaults(uncompress)
-						So(uncompressErrWrapper.HasError(), ShouldNotEqual, true)
+					Convey("Decompressing with defaults", func() {
+						decompress := prepareDecompressWithDefaultsFromCompress(compress)
+						decompressErrWrapper := zipper.ApplyDecompressWithDefaults(decompress)
+						So(decompressErrWrapper.HasError(), ShouldNotEqual, true)
 					})
 
-					Convey("Checksum of source files before modification and uncompressed directory", func() {
+					Convey("Checksum of source files before modification and decompressed directory", func() {
 						md5ForDirectory := directoryMd5Array(
 							TempDirectory +
 								constants.ForwardSlash +
 								compress.Options.Format.String(),
 						)
 
-						uncompressedChecksumHashes = *md5ForDirectory.Items()
-						So(beforeModifyChecksumHashes, ShouldEqual, uncompressedChecksumHashes)
+						decompressedChecksumHashes = *md5ForDirectory.Items()
+						So(beforeModifyChecksumHashes, ShouldEqual, decompressedChecksumHashes)
 					})
 
-					Convey("Checking if modified file hash is missing from uncompressed Directory Hashes", func() {
-						missingElement := strhelper.MissingElement(afterModifyChecksumHashes, uncompressedChecksumHashes)
+					Convey("Checking if modified file hash is missing from decompressed Directory Hashes", func() {
+						missingElement := strhelper.MissingElement(afterModifyChecksumHashes, decompressedChecksumHashes)
 						So(missingElement, ShouldEqual, changedFileHash)
 					})
 				}

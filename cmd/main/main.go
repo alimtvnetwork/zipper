@@ -10,7 +10,7 @@ import (
 	"github.com/mholt/archiver/v3"
 
 	"gitlab.com/evatix-go/zipper"
-	"gitlab.com/evatix-go/zipper/zipperformats"
+	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
 func main() {
@@ -43,14 +43,14 @@ func compressTest() {
 
 	byteValue, _ := ioutil.ReadAll(jsonFile)
 
-	var result zipperformats.Compress
+	var result zipperinsfmt.Compress
 	errUnmarshal := json.Unmarshal(byteValue, &result)
 	if errUnmarshal != nil {
 		panic(errUnmarshal)
 	}
 
 	fmt.Println(result)
-	errW := zipper.Compress(&result)
+	errW := zipper.ApplyCompress(&result)
 	errW.HandleError()
 }
 
@@ -121,7 +121,7 @@ func tarUnArchive() {
 func zipArchive() {
 	zip := archiver.NewZip()
 	zip.CompressionLevel = 0
-	err := zip.Archive([]string{"Uncompress.go", "Compress.go", "makefile"}, "test.zip")
+	err := zip.Archive([]string{"Decompress.go", "ApplyCompress.go", "makefile"}, "test.zip")
 	if err != nil {
 		panic(err)
 	}
@@ -129,7 +129,7 @@ func zipArchive() {
 
 func zipExtract() {
 	zip := archiver.NewZip()
-	srcFiles := []string{"Uncompress.go"}
+	srcFiles := []string{"Decompress.go"}
 
 	for _, src := range srcFiles {
 		err := zip.Extract("test.zip", src, "./output")
