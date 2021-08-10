@@ -11,9 +11,9 @@ var (
 		errtype.Execution,
 		"Archive Compression Failed ",
 	)
-	ArchiveUncompress = errnew.MessagesPtr(
+	ArchiveDecompress = errnew.MessagesPtr(
 		errtype.Execution,
-		"Archive Uncompress Failed ",
+		"Archive Decompress Failed ",
 	)
 	ArchiveFilesExtract = errnew.MessagesPtr(
 		errtype.Execution,

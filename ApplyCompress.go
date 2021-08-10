@@ -5,14 +5,14 @@ import (
 	"gitlab.com/evatix-go/core/msgtype"
 	"gitlab.com/evatix-go/errorwrapper"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
+	"gitlab.com/evatix-go/errorwrapper/errtype"
 	"gitlab.com/evatix-go/pathhelper/pathjoin"
 
 	"gitlab.com/evatix-go/zipper/compressformats"
-	"gitlab.com/evatix-go/zipper/internal/deferrwrapper"
-	"gitlab.com/evatix-go/zipper/zipperformats"
+	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
-func Compress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
+func ApplyCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	if compress.IsInvalid() {
 		return compress.GetInvalidError()
 	}
@@ -36,83 +36,80 @@ func Compress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 			compressformats.Ranges(),
 		)
 
-		return deferrwrapper.NotSupportedFormat.
-			ConcatNewMessage(msg)
+		return errnew.MessagesPtr(
+			errtype.NotSupportedOption, msg)
 	}
 }
 
-func tarBz2Compress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
+func tarBz2Compress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	tarBz2 := archiver.TarBz2{
 		CompressionLevel: compress.Options.CompressionLevel.Int(),
 	}
 
 	err := tarBz2.Archive(
-		compress.PathConfig.SourcePaths,
+		compress.SourcePaths,
 		pathjoin.JoinNormalized(
-			compress.PathConfig.Destination.PrefixDir,
-			compress.PathConfig.Destination.OutputDir,
+			compress.Destination.PrefixDir,
+			compress.Destination.OutputDir,
 		),
 	)
 
 	if err != nil {
-		return deferrwrapper.ArchiveCompression.
-			ConcatNewMessage(
-				"Compress -> archive to tar.bz2 failed\n" +
-					compress.String(),
-			)
+		return errnew.MessagesPtr(
+			errtype.CompressingFailed,
+			"ApplyCompress -> archive to tar.bz2 failed\n"+compress.String(),
+		)
 	}
 
 	return errnew.EmptyPtr
 }
 
-func tarXZCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
+func tarXZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	tarXZ := archiver.TarXz{}
 
 	err := tarXZ.Archive(
-		compress.PathConfig.SourcePaths,
+		compress.SourcePaths,
 		pathjoin.JoinNormalized(
-			compress.PathConfig.Destination.PrefixDir,
-			compress.PathConfig.Destination.OutputDir,
+			compress.Destination.PrefixDir,
+			compress.Destination.OutputDir,
 		),
 	)
 
 	if err != nil {
-		return deferrwrapper.ArchiveCompression.
-			ConcatNewMessage(
-				"Compress -> archive to tar.xz failed\n" +
-					compress.String(),
-			)
+		return errnew.MessagesPtr(
+			errtype.CompressingFailed,
+			"ApplyCompress -> archive to tar.xz failed\n"+compress.String(),
+		)
 	}
 
 	return errnew.EmptyPtr
 }
 
-func tarGZCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
+func tarGZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	tarGZ := archiver.TarGz{
 		CompressionLevel: compress.Options.CompressionLevel.Int(),
 		SingleThreaded:   compress.RawConfig.IsSingleThreadedCompress,
 	}
 
 	err := tarGZ.Archive(
-		compress.PathConfig.SourcePaths,
+		compress.SourcePaths,
 		pathjoin.JoinNormalized(
-			compress.PathConfig.Destination.PrefixDir,
-			compress.PathConfig.Destination.OutputDir,
+			compress.Destination.PrefixDir,
+			compress.Destination.OutputDir,
 		),
 	)
 
 	if err != nil {
-		return deferrwrapper.ArchiveCompression.
-			ConcatNewMessage(
-				"Compress -> archive to tar.gz failed\n" +
-					compress.String(),
-			)
+		return errnew.MessagesPtr(
+			errtype.CompressingFailed,
+			"ApplyCompress -> archive to tar.gz failed\n"+compress.String(),
+		)
 	}
 
 	return errnew.EmptyPtr
 }
 
-func tarCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
+func tarCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	tar := archiver.Tar{
 		OverwriteExisting:      compress.Overwrite.IsForceWrite,
 		MkdirAll:               compress.RawConfig.IsMkdirAll,
@@ -122,25 +119,24 @@ func tarCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 	}
 
 	err := tar.Archive(
-		compress.PathConfig.SourcePaths,
+		compress.SourcePaths,
 		pathjoin.JoinNormalized(
-			compress.PathConfig.Destination.PrefixDir,
-			compress.PathConfig.Destination.OutputDir,
+			compress.Destination.PrefixDir,
+			compress.Destination.OutputDir,
 		),
 	)
 
 	if err != nil {
-		return deferrwrapper.ArchiveCompression.
-			ConcatNewMessage(
-				"Compress -> archive to tar failed\n" +
-					compress.String(),
-			)
+		return errnew.MessagesPtr(
+			errtype.CompressingFailed,
+			"ApplyCompress -> archive to tar failed\n"+compress.String(),
+		)
 	}
 
 	return errnew.EmptyPtr
 }
 
-func zipCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
+func zipCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	zip := archiver.Zip{
 		CompressionLevel:       compress.Options.CompressionLevel.Int(),
 		OverwriteExisting:      compress.Overwrite.IsForceWrite,
@@ -152,19 +148,18 @@ func zipCompress(compress *zipperformats.Compress) *errorwrapper.Wrapper {
 	}
 
 	err := zip.Archive(
-		compress.PathConfig.SourcePaths,
+		compress.SourcePaths,
 		pathjoin.JoinNormalized(
-			compress.PathConfig.Destination.PrefixDir,
-			compress.PathConfig.Destination.OutputDir,
+			compress.Destination.PrefixDir,
+			compress.Destination.OutputDir,
 		),
 	)
 
 	if err != nil {
-		return deferrwrapper.ArchiveCompression.
-			ConcatNewMessage(
-				"Compress -> archive to zip failed\n" +
-					compress.String(),
-			)
+		return errnew.MessagesPtr(
+			errtype.CompressingFailed,
+			"ApplyCompress -> archive to zip failed\n"+compress.String(),
+		)
 	}
 
 	return errnew.EmptyPtr

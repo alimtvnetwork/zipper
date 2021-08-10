@@ -1,13 +1,9 @@
 {
-  "CompressWithDefaults": {
-    "PathConfig": {
-      "SourcePaths": [
-        ""
-      ],
-      "Destination": {
-        "PrefixDir": "",
-        "OutputDir": ""
-      }
-    }
+  "SourcePaths": [
+    ""
+  ],
+  "Destination": {
+    "PrefixDir": "",
+    "OutputDir": ""
   }
 }

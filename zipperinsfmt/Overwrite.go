@@ -1,4 +1,4 @@
-package zipperformats
+package zipperinsfmt
 
 type Overwrite struct {
 	IsForceWrite       bool `json:"IsForceWrite"`

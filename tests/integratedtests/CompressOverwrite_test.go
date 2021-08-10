@@ -19,29 +19,29 @@ func Test_Compress_Force_OverWrite(t *testing.T) {
 				if (compress.Options.Format == compressformats.Zip ||
 					compress.Options.Format == compressformats.Tar) &&
 					compress.Overwrite.IsForceWrite {
-					Convey("Compress", func() {
-						compressErrWrapper := zipper.Compress(compress)
+					Convey("ApplyCompress", func() {
+						compressErrWrapper := zipper.ApplyCompress(compress)
 						So(compressErrWrapper.HasError(), ShouldNotEqual, true)
 					})
 
 					Convey("Modify & Overwrite", func() {
-						compress.PathConfig.SourcePaths = append(
-							compress.PathConfig.SourcePaths,
+						compress.SourcePaths = append(
+							compress.SourcePaths,
 							ReadMe,
 						)
 
-						compressErrWrapper := zipper.Compress(compress)
+						compressErrWrapper := zipper.ApplyCompress(compress)
 						So(compressErrWrapper.HasError(), ShouldNotEqual, true)
 					})
 
-					Convey("Uncompressing with defaults", func() {
-						uncompress := prepareUncompressWithDefaultsFromCompress(compress)
-						uncompressErrWrapper := zipper.UnompressWithDefaults(uncompress)
-						So(uncompressErrWrapper.HasError(), ShouldNotEqual, true)
+					Convey("Decompressing with defaults", func() {
+						decompress := prepareDecompressWithDefaultsFromCompress(compress)
+						decompressErrWrapper := zipper.ApplyDecompressWithDefaults(decompress)
+						So(decompressErrWrapper.HasError(), ShouldNotEqual, true)
 					})
 
-					Convey("Checksum of source files and uncompressed directory", func() {
-						md5ForMultipleFiles := multipleFilesMd5(compress.PathConfig.SourcePaths)
+					Convey("Checksum of source files and decompressed directory", func() {
+						md5ForMultipleFiles := multipleFilesMd5(compress.SourcePaths)
 						So(
 							md5ForMultipleFiles.ErrorWrapper.HasError(),
 							ShouldNotEqual,
