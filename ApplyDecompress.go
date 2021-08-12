@@ -1,6 +1,8 @@
 package zipper
 
 import (
+	"os"
+
 	"github.com/mholt/archiver/v3"
 	"gitlab.com/evatix-go/core/msgtype"
 	"gitlab.com/evatix-go/errorwrapper"
@@ -15,6 +17,19 @@ import (
 func ApplyDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 	if decompress.IsInvalid() {
 		return decompress.GetInvalidError()
+	}
+
+	if decompress.IsClearDir {
+		err := os.RemoveAll(
+			pathjoin.JoinNormalized(
+				decompress.Destination.PrefixDir,
+				decompress.Destination.OutputDir,
+			),
+		)
+
+		if err != nil {
+			return errnew.ErrPtr(err)
+		}
 	}
 
 	switch decompress.Options.Format {
@@ -70,7 +85,7 @@ func zipDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 }
 
 func tarDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
-	tar := archiver.Tar{
+	tar := &archiver.Tar{
 		OverwriteExisting:      decompress.Overwrite.IsForceWrite,
 		MkdirAll:               decompress.RawConfig.IsMkdirAll,
 		ImplicitTopLevelFolder: decompress.RawConfig.IsImplicitTopLevelFolder,
@@ -97,7 +112,9 @@ func tarDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 }
 
 func tarGZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
+	tar := archiver.NewTar()
 	tarGZ := archiver.TarGz{
+		Tar:            tar,
 		SingleThreaded: decompress.RawConfig.IsSingleThreadedCompress,
 	}
 
@@ -120,7 +137,7 @@ func tarGZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 }
 
 func tarXZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
-	tarXZ := archiver.TarXz{}
+	tarXZ := archiver.NewTarXz()
 
 	err := tarXZ.Unarchive(
 		decompress.SourcePath,
@@ -141,7 +158,10 @@ func tarXZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 }
 
 func tarBz2Decompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
-	tarBz2 := archiver.TarBz2{}
+	tar := archiver.NewTar()
+	tarBz2 := &archiver.TarBz2{
+		Tar: tar,
+	}
 
 	err := tarBz2.Unarchive(
 		decompress.SourcePath,

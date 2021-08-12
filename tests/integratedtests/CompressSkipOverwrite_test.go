@@ -8,7 +8,6 @@ import (
 
 	"gitlab.com/evatix-go/zipper"
 	"gitlab.com/evatix-go/zipper/compressformats"
-
 	"gitlab.com/evatix-go/zipper/internal/strhelper"
 	"gitlab.com/evatix-go/zipper/tests/testwrappers/compresstestwrappers"
 )
@@ -54,8 +53,8 @@ func Test_Compress_Skip_OverWrite(t *testing.T) {
 					})
 
 					Convey("Decompressing with defaults", func() {
-						decompress := prepareDecompressWithDefaultsFromCompress(compress)
-						decompressErrWrapper := zipper.ApplyDecompressWithDefaults(decompress)
+						decompress := prepareDecompressFromCompress(compress)
+						decompressErrWrapper := zipper.ApplyDecompress(decompress)
 						So(decompressErrWrapper.HasError(), ShouldNotEqual, true)
 					})
 

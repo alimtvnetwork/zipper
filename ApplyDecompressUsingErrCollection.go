@@ -2,6 +2,7 @@ package zipper
 
 import (
 	"gitlab.com/evatix-go/errorwrapper/errwrappers"
+
 	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 

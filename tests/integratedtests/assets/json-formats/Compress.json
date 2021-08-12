@@ -1,0 +1,25 @@
+{
+  "SourcePaths": [
+    "assets"
+  ],
+  "Destination": {
+    "PrefixDir": ".",
+    "OutputDir": "abc.zip"
+  },
+  "Options": {
+    "CompressionLevel": "Default",
+    "Format": "Zip"
+  },
+  "Overwrite": {
+    "IsForceWrite": true,
+    "IsSkipOnExistFiles": true
+  },
+  "RawConfig": {
+    "IsContinueOnError": true,
+    "IsSelectiveCompression ": true,
+    "IsMkdirAll": true,
+    "IsImplicitTopLevelFolder": true,
+    "StripComponents": 0,
+    "IsSingleThreadedCompress": true
+  }
+}
