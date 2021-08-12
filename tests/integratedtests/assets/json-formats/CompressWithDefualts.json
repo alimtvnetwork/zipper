@@ -1,0 +1,9 @@
+{
+  "SourcePaths": [
+    ""
+  ],
+  "Destination": {
+    "PrefixDir": "",
+    "OutputDir": ""
+  }
+}

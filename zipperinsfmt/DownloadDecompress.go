@@ -31,5 +31,5 @@ func (it *DownloadDecompress) HasCopyPath() bool {
 }
 
 func (it *DownloadDecompress) HasPathModifiersApply() bool {
-	return it != nil && it.PathModifiersApply != nil
+	return it != nil && it.IsApplyPathsChmod && it.PathModifiersApply != nil
 }

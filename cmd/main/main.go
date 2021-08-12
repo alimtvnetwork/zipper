@@ -8,8 +8,14 @@ import (
 	"os"
 
 	"github.com/mholt/archiver/v3"
+	"gitlab.com/evatix-go/core/chmodhelper/chmodins"
+	"gitlab.com/evatix-go/core/constants"
+	"gitlab.com/evatix-go/errorwrapper/errwrappers"
+	"gitlab.com/evatix-go/pathhelper/pathinsfmt"
 
 	"gitlab.com/evatix-go/zipper"
+	"gitlab.com/evatix-go/zipper/compressformats"
+	"gitlab.com/evatix-go/zipper/compresslevels"
 	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
@@ -28,7 +34,122 @@ func main() {
 	// tarXZArchive()
 	// tarXZUnArchive()
 
-	compressTest()
+	// compressTest()
+
+	// applyCompressTest()
+
+	// tarXZArchive()
+
+	applyDownloadDecompressTest()
+}
+
+func applyDownloadDecompressTest() {
+	// https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip
+	ins := &zipperinsfmt.DownloadDecompress{
+		Download: &pathinsfmt.Download{
+			URL:              "https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip",
+			Destination:      "/home/a/cim-test/",
+			FileName:         "cimux.zip",
+			ParallelRequests: constants.Capacity2,
+			MaxRetries:       constants.Capacity2,
+			IsCreateDir:      true,
+			IsClearDir:       true,
+			IsNormalizePath:  true,
+			IsSkipOnExist:    false,
+		},
+		Decompress: &zipperinsfmt.Decompress{
+			SourcePath: "/home/a/cim-test/cimux.zip",
+			IsClearDir: true,
+			Destination: &zipperinsfmt.Destination{
+				PrefixDir: "/home/a/cim-test/",
+				OutputDir: "zipout",
+			},
+			Options: &zipperinsfmt.Options{
+				Format:           compressformats.Zip,
+				CompressionLevel: compresslevels.Best,
+			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
+			},
+		},
+		CopyPath: &pathinsfmt.CopyPath{
+			SourceDestinationPlusCompiled: pathinsfmt.SourceDestinationPlusCompiled{
+				BaseSourceDestination: pathinsfmt.BaseSourceDestination{
+					Source:      "/home/a/cim-test/zipout",
+					Destination: "/home/a/cim-test/zipout_copied",
+				},
+			},
+			Options: &pathinsfmt.CopyPathOptions{
+				IsRecursive: true,
+			},
+		},
+		IsApplyPathsChmod: true,
+		BasePathModifiersApply: pathinsfmt.BasePathModifiersApply{
+			PathModifiersApply: &pathinsfmt.PathModifiersApply{
+				BaseGenericPathsCollection: pathinsfmt.BaseGenericPathsCollection{
+					GenericPathsCollection: &pathinsfmt.GenericPathsCollection{
+						AllDiffPaths: []pathinsfmt.AllDiffPaths{
+							{
+								Paths: []string{
+									"/home/a/cim-test/zipout_copied",
+								},
+								IsNormalizeApply: true,
+							},
+						},
+					},
+				},
+				PathModifiers: []pathinsfmt.PathModifier{
+					{
+						BaseRwxInstructions: chmodins.BaseRwxInstructions{
+							RwxInstructions: []chmodins.RwxInstruction{
+								{
+									RwxOwnerGroupOther: chmodins.RwxOwnerGroupOther{
+										Owner: "rwx",
+										Group: "rwx",
+										Other: "rwx",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	errCollection := errwrappers.Empty()
+	zipper.ApplyDownloadDecompress(ins, errCollection)
+	errCollection.HandleError()
+}
+func applyCompressTest() {
+	ins := &zipperinsfmt.Compress{
+		SourcePaths: []string{
+			"./assets/json-formats/Compress.json",
+			"./assets/json-formats/Decompress.json",
+		},
+		Destination: &zipperinsfmt.Destination{
+			PrefixDir: "./xxxxy",
+			OutputDir: "assets1.tar.gz",
+		},
+		Options: &zipperinsfmt.Options{
+			Format:           compressformats.TarGZ,
+			CompressionLevel: compresslevels.Best,
+		},
+		Overwrite: &zipperinsfmt.Overwrite{
+			IsForceWrite:       true,
+			IsSkipOnExistFiles: false,
+		},
+		RawConfig: &zipperinsfmt.RawConfig{
+			IsMkdirAll: true,
+		},
+	}
+
+	errW := zipper.ApplyCompress(ins)
+	errW.HandleError()
 }
 
 func compressTest() {

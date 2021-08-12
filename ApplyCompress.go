@@ -42,7 +42,16 @@ func ApplyCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 }
 
 func tarBz2Compress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
+	tar := &archiver.Tar{
+		OverwriteExisting:      compress.Overwrite.IsForceWrite,
+		MkdirAll:               compress.RawConfig.IsMkdirAll,
+		ImplicitTopLevelFolder: compress.RawConfig.IsImplicitTopLevelFolder,
+		StripComponents:        compress.RawConfig.StripComponents,
+		ContinueOnError:        compress.RawConfig.IsContinueOnError,
+	}
+
 	tarBz2 := archiver.TarBz2{
+		Tar:              tar,
 		CompressionLevel: compress.Options.CompressionLevel.Int(),
 	}
 
@@ -65,7 +74,17 @@ func tarBz2Compress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 }
 
 func tarXZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
-	tarXZ := archiver.TarXz{}
+	tar := &archiver.Tar{
+		OverwriteExisting:      compress.Overwrite.IsForceWrite,
+		MkdirAll:               compress.RawConfig.IsMkdirAll,
+		ImplicitTopLevelFolder: compress.RawConfig.IsImplicitTopLevelFolder,
+		StripComponents:        compress.RawConfig.StripComponents,
+		ContinueOnError:        compress.RawConfig.IsContinueOnError,
+	}
+
+	tarXZ := archiver.TarXz{
+		Tar: tar,
+	}
 
 	err := tarXZ.Archive(
 		compress.SourcePaths,
@@ -86,7 +105,16 @@ func tarXZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 }
 
 func tarGZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
+	tar := &archiver.Tar{
+		OverwriteExisting:      compress.Overwrite.IsForceWrite,
+		MkdirAll:               compress.RawConfig.IsMkdirAll,
+		ImplicitTopLevelFolder: compress.RawConfig.IsImplicitTopLevelFolder,
+		StripComponents:        compress.RawConfig.StripComponents,
+		ContinueOnError:        compress.RawConfig.IsContinueOnError,
+	}
+
 	tarGZ := archiver.TarGz{
+		Tar:              tar,
 		CompressionLevel: compress.Options.CompressionLevel.Int(),
 		SingleThreaded:   compress.RawConfig.IsSingleThreadedCompress,
 	}
@@ -110,7 +138,7 @@ func tarGZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 }
 
 func tarCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
-	tar := archiver.Tar{
+	tar := &archiver.Tar{
 		OverwriteExisting:      compress.Overwrite.IsForceWrite,
 		MkdirAll:               compress.RawConfig.IsMkdirAll,
 		ImplicitTopLevelFolder: compress.RawConfig.IsImplicitTopLevelFolder,

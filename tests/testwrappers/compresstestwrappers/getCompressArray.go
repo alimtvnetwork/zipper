@@ -21,6 +21,13 @@ func getCompressZipArray() *[]*zipperinsfmt.Compress {
 				Format:           compressformats.Zip,
 				CompressionLevel: compresslevels.Best,
 			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
+			},
 		},
 		{
 			SourcePaths: []string{
@@ -34,6 +41,13 @@ func getCompressZipArray() *[]*zipperinsfmt.Compress {
 			Options: &zipperinsfmt.Options{
 				Format:           compressformats.Zip,
 				CompressionLevel: compresslevels.Fast,
+			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
 			},
 		},
 	}
@@ -55,6 +69,13 @@ func getCompressTarArray() *[]*zipperinsfmt.Compress {
 			Options: &zipperinsfmt.Options{
 				Format: compressformats.Tar,
 			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
+			},
 		},
 	}
 
@@ -75,6 +96,13 @@ func getCompressTarXZArray() *[]*zipperinsfmt.Compress {
 			Options: &zipperinsfmt.Options{
 				Format: compressformats.TarXZ,
 			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
+			},
 		},
 	}
 
@@ -93,7 +121,15 @@ func getCompressTarGZArray() *[]*zipperinsfmt.Compress {
 				OutputDir: "assets1.tar.gz",
 			},
 			Options: &zipperinsfmt.Options{
-				Format: compressformats.TarGZ,
+				Format:           compressformats.TarGZ,
+				CompressionLevel: compresslevels.Best,
+			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
 			},
 		},
 	}
@@ -113,7 +149,15 @@ func getCompressTarBz2Array() *[]*zipperinsfmt.Compress {
 				OutputDir: "assets1.tar.bz2",
 			},
 			Options: &zipperinsfmt.Options{
-				Format: compressformats.TarBz2,
+				Format:           compressformats.TarBz2,
+				CompressionLevel: compresslevels.Best,
+			},
+			Overwrite: &zipperinsfmt.Overwrite{
+				IsForceWrite:       true,
+				IsSkipOnExistFiles: false,
+			},
+			RawConfig: &zipperinsfmt.RawConfig{
+				IsMkdirAll: true,
 			},
 		},
 	}
