@@ -14,7 +14,7 @@ import (
 func getDownloadDecompress() *zipperinsfmt.DownloadDecompress{
 	return &zipperinsfmt.DownloadDecompress{
 		Download: &pathinsfmt.Download{
-			URL:              downloaddecompresstestwrappers.URL,
+			Url:              downloaddecompresstestwrappers.Url,
 			Destination:      downloaddecompresstestwrappers.DownloadDir,
 			FileName:         downloaddecompresstestwrappers.ZipFileName,
 			ParallelRequests: constants.Capacity2,

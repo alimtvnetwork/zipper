@@ -10,13 +10,13 @@ func ApplyDownloadDecompressInstructions(
 	ins *zipperinsfmt.DownloadDecompressInstructions,
 	errCollection *errwrappers.Collection,
 ) bool {
-	if ins == nil {
+	if ins.IsEmpty() {
 		return true
 	}
 
 	stateTracker := errCollection.StateTracker()
-	for _, dd := range ins.Instructions {
-		ApplyDownloadDecompress(&dd, errCollection)
+	for i := range ins.Instructions {
+		ApplyDownloadDecompress(&ins.Instructions[i], errCollection)
 	}
 
 	return stateTracker.IsSuccess()

@@ -8,5 +8,5 @@ require (
 	github.com/smartystreets/goconvey v1.6.4
 	gitlab.com/evatix-go/core v0.7.5
 	gitlab.com/evatix-go/errorwrapper v0.7.2
-	gitlab.com/evatix-go/pathhelper v0.3.5
+	gitlab.com/evatix-go/pathhelper v0.3.6
 )

@@ -15,10 +15,10 @@ import (
 
 var DownloadDecompressVerifierTestCases = []DownloadDecompressVerifierWrapper{
 	{
-		Header: "Provided Download URL, should download, decompress, copy and modify path without any error",
+		Header: "Provided Download Url, should download, decompress, copy and modify path without any error",
 		Instruction: &zipperinsfmt.DownloadDecompress{
 			Download: &pathinsfmt.Download{
-				URL:              URL,
+				Url:              Url,
 				Destination:      DownloadDir,
 				FileName:         ZipFileName,
 				ParallelRequests: constants.Capacity2,

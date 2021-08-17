@@ -47,7 +47,7 @@ func applyDownloadDecompressTest() {
 	// https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip
 	ins := &zipperinsfmt.DownloadDecompress{
 		Download: &pathinsfmt.Download{
-			URL:              "https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip",
+			Url:              "https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip",
 			Destination:      "/home/a/cim-test/",
 			FileName:         "cimux.zip",
 			ParallelRequests: constants.Capacity2,
