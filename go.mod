@@ -6,7 +6,7 @@ require (
 	github.com/codingsince1985/checksum v1.1.0
 	github.com/mholt/archiver/v3 v3.5.0
 	github.com/smartystreets/goconvey v1.6.4
-	gitlab.com/evatix-go/core v0.7.5
-	gitlab.com/evatix-go/errorwrapper v0.7.2
-	gitlab.com/evatix-go/pathhelper v0.3.6
+	gitlab.com/evatix-go/core v0.7.9
+	gitlab.com/evatix-go/errorwrapper v0.7.3
+	gitlab.com/evatix-go/pathhelper v0.3.7
 )
