@@ -11,7 +11,7 @@ import (
 	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
-func getDownloadDecompress() *zipperinsfmt.DownloadDecompress{
+func getDownloadDecompress() *zipperinsfmt.DownloadDecompress {
 	return &zipperinsfmt.DownloadDecompress{
 		Download: &pathinsfmt.Download{
 			Url:              downloaddecompresstestwrappers.Url,

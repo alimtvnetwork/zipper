@@ -102,8 +102,7 @@ var DownloadDecompressVerifierTestCases = []DownloadDecompressVerifierWrapper{
 				IsPrintError:             true,
 			},
 			ExpectationLines: &corestr.SimpleSlice{
-				Items: []string{
-				},
+				Items: []string{},
 			},
 			ErrorLength: 0,
 		},

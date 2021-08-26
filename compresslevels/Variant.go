@@ -1,8 +1,6 @@
 package compresslevels
 
 import (
-	"compress/flate"
-
 	"gitlab.com/evatix-go/core/coredata/corejson"
 	"gitlab.com/evatix-go/core/coreinterface"
 )
@@ -15,48 +13,6 @@ const (
 	Fast
 	NoCompression
 )
-
-var ranges = [...]int8{
-	Default:       -1,
-	Best:          9,
-	Fast:          1,
-	NoCompression: 0,
-}
-
-var rangesMap = map[int8]Variant{
-	-1: Default,
-	9:  Best,
-	1:  Fast,
-	0:  NoCompression,
-}
-
-var stringRanges = [...]string{
-	Default:       "Default",
-	Best:          "Best",
-	Fast:          "Fast",
-	NoCompression: "NoCompression",
-}
-
-var stringRangesMap = map[string]Variant{
-	"Default":       Default,
-	"Best":          Best,
-	"Fast":          Fast,
-	"NoCompression": NoCompression,
-}
-
-var flateRanges = [...]int8{
-	Default:       flate.DefaultCompression,
-	Best:          flate.BestCompression,
-	Fast:          flate.BestSpeed,
-	NoCompression: flate.NoCompression,
-}
-
-var flateRangesMap = map[int8]Variant{
-	flate.DefaultCompression: Default,
-	flate.BestCompression:    Best,
-	flate.BestSpeed:          Fast,
-	flate.NoCompression:      NoCompression,
-}
 
 func (v Variant) IsBest() bool {
 	return v == Best
@@ -108,6 +64,14 @@ func (v Variant) ToInt8EnumString(input int8) string {
 
 func (v *Variant) AsBasicInt8EnumContractsDelegateBinder() coreinterface.BasicInt8EnumContractsDelegateBinder {
 	return v
+}
+
+func (v Variant) RangeNamesCsv() string {
+	return BasicEnumImpl.RangeNamesCsv()
+}
+
+func (v Variant) TypeName() string {
+	return BasicEnumImpl.TypeName()
 }
 
 func (v Variant) Name() string {

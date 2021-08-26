@@ -1,8 +1,57 @@
 package compresslevels
 
-import "gitlab.com/evatix-go/core/coreimpl/enumimpl"
+import (
+	"compress/flate"
+
+	"gitlab.com/evatix-go/core/coredata/coredynamic"
+	"gitlab.com/evatix-go/core/coreimpl/enumimpl"
+)
 
 var (
+	ranges = [...]int8{
+		Default:       -1,
+		Best:          9,
+		Fast:          1,
+		NoCompression: 0,
+	}
+
+	rangesMap = map[int8]Variant{
+		-1: Default,
+		9:  Best,
+		1:  Fast,
+		0:  NoCompression,
+	}
+
+	stringRanges = [...]string{
+		Default:       "Default",
+		Best:          "Best",
+		Fast:          "Fast",
+		NoCompression: "NoCompression",
+	}
+
+	stringRangesMap = map[string]Variant{
+		"Default":       Default,
+		"Best":          Best,
+		"Fast":          Fast,
+		"NoCompression": NoCompression,
+	}
+
+	flateRanges = [...]int8{
+		Default:       flate.DefaultCompression,
+		Best:          flate.BestCompression,
+		Fast:          flate.BestSpeed,
+		NoCompression: flate.NoCompression,
+	}
+
+	flateRangesMap = map[int8]Variant{
+		flate.DefaultCompression: Default,
+		flate.BestCompression:    Best,
+		flate.BestSpeed:          Fast,
+		flate.NoCompression:      NoCompression,
+	}
+
 	BasicEnumImpl = enumimpl.NewBasicInt8UsingIndexedSlice(
-		stringRanges[:])
+		coredynamic.TypeName(Default),
+		stringRanges[:],
+	)
 )

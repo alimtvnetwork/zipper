@@ -15,21 +15,6 @@ const (
 	TarBz2
 )
 
-var ranges = [...]string{
-	Zip:    "Zip",
-	Tar:    "Tar",
-	TarGZ:  "TarGZ",
-	TarXZ:  "TarXZ",
-	TarBz2: "TarBz2",
-}
-
-var rangesMap = map[string]Variant{
-	"Zip":    Zip,
-	"Tar":    Tar,
-	"TarGZ":  TarGZ,
-	"TarXZ":  TarXZ,
-	"TarBz2": TarBz2,
-}
 
 func (v Variant) Value() byte {
 	return byte(v)
@@ -73,6 +58,14 @@ func (v Variant) Name() string {
 
 func (v Variant) ToNumberString() string {
 	return BasicEnumImpl.ToNumberString(v.Value())
+}
+
+func (v Variant) RangeNamesCsv() string {
+	return BasicEnumImpl.RangeNamesCsv()
+}
+
+func (v Variant) TypeName() string {
+	return BasicEnumImpl.TypeName()
 }
 
 func (v Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsBinder {
