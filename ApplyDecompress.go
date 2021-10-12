@@ -4,7 +4,7 @@ import (
 	"os"
 
 	"github.com/mholt/archiver/v3"
-	"gitlab.com/evatix-go/core/msgtype"
+	"gitlab.com/evatix-go/core/errcore"
 	"gitlab.com/evatix-go/errorwrapper"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
 	"gitlab.com/evatix-go/errorwrapper/errtype"
@@ -44,8 +44,8 @@ func ApplyDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 	case compressformats.TarBz2:
 		return tarBz2Decompress(decompress)
 	default:
-		msg := msgtype.RangeNotMeet(
-			msgtype.OutOfRange.String(),
+		msg := errcore.RangeNotMeet(
+			errcore.OutOfRange.String(),
 			compressformats.Min(),
 			compressformats.Max(),
 			compressformats.Ranges(),

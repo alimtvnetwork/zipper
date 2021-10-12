@@ -8,7 +8,7 @@ import (
 
 	"gitlab.com/evatix-go/zipper"
 	"gitlab.com/evatix-go/zipper/compressformats"
-	"gitlab.com/evatix-go/zipper/internal/strhelper"
+	"gitlab.com/evatix-go/zipper/internal/strhelperinternal"
 	"gitlab.com/evatix-go/zipper/tests/testwrappers/compresstestwrappers"
 )
 
@@ -32,7 +32,7 @@ func Test_Compress_Skip_OverWrite(t *testing.T) {
 					Convey("CheckSum Of Source", func() {
 						results := multipleFilesMd5Array(compress.SourcePaths)
 
-						beforeModifyChecksumHashes = *results.Items()
+						beforeModifyChecksumHashes = results.Items()
 					})
 
 					Convey("Modify & Store Changed File Hash", func() {
@@ -49,7 +49,7 @@ func Test_Compress_Skip_OverWrite(t *testing.T) {
 							compress.SourcePaths,
 						)
 
-						afterModifyChecksumHashes = *results.Items()
+						afterModifyChecksumHashes = results.Items()
 					})
 
 					Convey("Decompressing with defaults", func() {
@@ -65,12 +65,15 @@ func Test_Compress_Skip_OverWrite(t *testing.T) {
 								compress.Options.Format.String(),
 						)
 
-						decompressedChecksumHashes = *md5ForDirectory.Items()
+						decompressedChecksumHashes = md5ForDirectory.Items()
 						So(beforeModifyChecksumHashes, ShouldEqual, decompressedChecksumHashes)
 					})
 
 					Convey("Checking if modified file hash is missing from decompressed Directory Hashes", func() {
-						missingElement := strhelper.MissingElement(afterModifyChecksumHashes, decompressedChecksumHashes)
+						missingElement := strhelperinternal.MissingElement(
+							afterModifyChecksumHashes,
+							decompressedChecksumHashes)
+
 						So(missingElement, ShouldEqual, changedFileHash)
 					})
 				}

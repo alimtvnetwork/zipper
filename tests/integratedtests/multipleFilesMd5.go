@@ -7,40 +7,41 @@ import (
 	"gitlab.com/evatix-go/core/constants"
 	"gitlab.com/evatix-go/errorwrapper/errdata/errstr"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
+	"gitlab.com/evatix-go/errorwrapper/errtype"
 )
 
 func multipleFilesMd5(files []string) *errstr.Result {
 	md5Arr := make([]string, constants.Zero, constants.ArbitraryCapacity6)
 	for _, file := range files {
 		result := singleFileMd5(file)
+
 		if result.ErrorWrapper.HasError() {
-			return &errstr.Result{
-				Value:        constants.EmptyString,
-				ErrorWrapper: result.ErrorWrapper,
-			}
+			return result
 		}
 
 		md5Arr = append(md5Arr, result.Value)
 	}
 
-	hashStrings := ""
+	hashCombinedString := ""
 	for _, str := range md5Arr {
-		hashStrings += str
+		hashCombinedString += str
 	}
 
-	md5Hash, err2 := checksum.MD5sumReader(strings.NewReader(hashStrings))
+	md5Hash, err2 := checksum.MD5sumReader(
+		strings.NewReader(hashCombinedString))
+
 	if err2 != nil {
-		return &errstr.Result{
-			Value: constants.EmptyString,
-			ErrorWrapper: errnew.ErrPtr(err2).
-				ConcatNewMessage(
-					"multipleFilesMd5 -> failed to generate hash for multiple files",
-				),
-		}
+		errWp := errnew.MessagesPtr(
+			errtype.Hash,
+			err2.Error(),
+			"Hash Failed for",
+			hashCombinedString,
+			"directoryMd5 -> failed to generate hash for directory",
+			"Files:",
+			strings.Join(files, constants.NewLineSpaceHyphenSpace))
+
+		return errstr.ErrorWrapper(errWp)
 	}
 
-	return &errstr.Result{
-		Value:        md5Hash,
-		ErrorWrapper: errnew.EmptyPtr,
-	}
+	return errstr.EmptyErrorResult(md5Hash)
 }
