@@ -1,4 +1,4 @@
-package strhelper
+package strhelperinternal
 
 import "gitlab.com/evatix-go/core/constants"
 

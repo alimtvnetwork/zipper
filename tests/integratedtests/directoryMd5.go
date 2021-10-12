@@ -9,6 +9,7 @@ import (
 	"gitlab.com/evatix-go/core/constants"
 	"gitlab.com/evatix-go/errorwrapper/errdata/errstr"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
+	"gitlab.com/evatix-go/errorwrapper/errtype"
 )
 
 func directoryMd5(directory string) *errstr.Result {
@@ -31,13 +32,13 @@ func directoryMd5(directory string) *errstr.Result {
 	)
 
 	if err != nil {
-		return &errstr.Result{
-			Value: constants.EmptyString,
-			ErrorWrapper: errnew.ErrPtr(err).
-				ConcatNewMessage(
-					"directoryMd5 -> failed to generate hash for directory",
-				),
-		}
+		errWp := errnew.PathMessages(
+			errtype.Hash,
+			err.Error(),
+			directory,
+			"directoryMd5 -> failed to generate hash for directory")
+
+		return errstr.ErrorWrapper(errWp)
 	}
 
 	hashStrings := ""
@@ -45,19 +46,18 @@ func directoryMd5(directory string) *errstr.Result {
 		hashStrings += str
 	}
 
-	md5Hash, err2 := checksum.MD5sumReader(strings.NewReader(hashStrings))
+	md5Hash, err2 := checksum.MD5sumReader(
+		strings.NewReader(hashStrings))
+
 	if err2 != nil {
-		return &errstr.Result{
-			Value: constants.EmptyString,
-			ErrorWrapper: errnew.ErrPtr(err2).
-				ConcatNewMessage(
-					"directoryMd5 -> failed to generate hash for directory",
-				),
-		}
+		errWp := errnew.PathMessages(
+			errtype.Hash,
+			err2.Error(),
+			directory,
+			"directoryMd5 -> failed to generate hash for directory")
+
+		return errstr.ErrorWrapper(errWp)
 	}
 
-	return &errstr.Result{
-		Value:        md5Hash,
-		ErrorWrapper: errnew.EmptyPtr,
-	}
+	return errstr.EmptyErrorResult(md5Hash)
 }

@@ -15,7 +15,6 @@ const (
 	TarBz2
 )
 
-
 func (v Variant) Value() byte {
 	return byte(v)
 }
