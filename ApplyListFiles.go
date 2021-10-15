@@ -4,7 +4,6 @@ import (
 	"github.com/mholt/archiver/v3"
 	"gitlab.com/evatix-go/core/constants"
 	"gitlab.com/evatix-go/core/coredata/corestr"
-	"gitlab.com/evatix-go/core/errcore"
 	"gitlab.com/evatix-go/errorwrapper/errdata/errstr"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
 	"gitlab.com/evatix-go/errorwrapper/errtype"
@@ -33,18 +32,11 @@ func ApplyListFiles(listFiles *zipperinsfmt.ListFiles) *errstr.Collection {
 	case compressformats.TarBz2:
 		return tarBz2ListFiles(listFiles)
 	default:
-		msg := errcore.RangeNotMeet(
-			errcore.OutOfRange.String(),
-			compressformats.Min(),
-			compressformats.Max(),
-			compressformats.Ranges(),
-		)
+		errWp := errnew.MessagesPtr(
+			errtype.NotSupportedOption,
+			compressformats.BasicEnumImpl.RangesInvalidMessage())
 
-		return &errstr.Collection{
-			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
-				errtype.NotSupportedOption, msg),
-		}
+		return errstr.EmptyCollectionUsingError(errWp)
 	}
 }
 

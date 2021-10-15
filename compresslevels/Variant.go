@@ -38,6 +38,10 @@ func (v Variant) Value() int8 {
 	return int8(v)
 }
 
+func (v Variant) NameValue() string {
+	return BasicEnumImpl.NameWithValue(v)
+}
+
 func (v Variant) String() string {
 	return stringRanges[v]
 }

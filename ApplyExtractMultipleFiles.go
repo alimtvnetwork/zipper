@@ -2,7 +2,6 @@ package zipper
 
 import (
 	"github.com/mholt/archiver/v3"
-	"gitlab.com/evatix-go/core/errcore"
 	"gitlab.com/evatix-go/errorwrapper"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
 	"gitlab.com/evatix-go/errorwrapper/errtype"
@@ -29,15 +28,9 @@ func ExtractMultipleFiles(multipleFiles *zipperinsfmt.ExtractMultipleFiles) *err
 	case compressformats.TarBz2:
 		return tarBz2ExtractMultipleFiles(multipleFiles)
 	default:
-		msg := errcore.RangeNotMeet(
-			errcore.OutOfRange.String(),
-			compressformats.Min(),
-			compressformats.Max(),
-			compressformats.Ranges(),
-		)
-
 		return errnew.MessagesPtr(
-			errtype.NotSupportedOption, msg)
+			errtype.NotSupportedOption,
+			compressformats.BasicEnumImpl.RangesInvalidMessage())
 	}
 }
 

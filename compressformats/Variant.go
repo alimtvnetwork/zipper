@@ -19,10 +19,6 @@ func (v Variant) Value() byte {
 	return byte(v)
 }
 
-func (v Variant) String() string {
-	return ranges[v]
-}
-
 func (v Variant) IsZip() bool {
 	return v == Zip
 }
@@ -51,6 +47,14 @@ func Max() Variant {
 	return TarBz2
 }
 
+func (v Variant) NameValue() string {
+	return BasicEnumImpl.NameWithValue(v)
+}
+
+func (v Variant) String() string {
+	return ranges[v]
+}
+
 func (v Variant) Name() string {
 	return BasicEnumImpl.ToEnumString(v.Value())
 }
@@ -67,8 +71,8 @@ func (v Variant) TypeName() string {
 	return BasicEnumImpl.TypeName()
 }
 
-func (v Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsBinder {
-	return &v
+func (v *Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsBinder {
+	return v
 }
 
 func (v Variant) UnmarshallEnumToValue(jsonUnmarshallingValue []byte) (byte, error) {
@@ -91,10 +95,6 @@ func (v Variant) ValueByte() byte {
 
 func (v Variant) RangesByte() []byte {
 	return v.RangesByte()
-}
-
-func Ranges() []string {
-	return ranges[:]
 }
 
 func (v *Variant) UnmarshalJSON(data []byte) error {
