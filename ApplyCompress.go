@@ -28,7 +28,7 @@ func ApplyCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	case compressformats.TarBz2:
 		return tarBz2Compress(compress)
 	default:
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.NotSupportedOption,
 			compressformats.BasicEnumImpl.RangesInvalidMessage())
 	}
@@ -57,7 +57,7 @@ func tarBz2Compress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.CompressingFailed,
 			"ApplyCompress -> archive to tar.bz2 failed\n"+compress.String(),
 		)
@@ -88,7 +88,7 @@ func tarXZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.CompressingFailed,
 			"ApplyCompress -> archive to tar.xz failed\n"+compress.String(),
 		)
@@ -121,7 +121,7 @@ func tarGZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.CompressingFailed,
 			"ApplyCompress -> archive to tar.gz failed\n"+compress.String(),
 		)
@@ -148,7 +148,7 @@ func tarCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.CompressingFailed,
 			"ApplyCompress -> archive to tar failed\n"+compress.String(),
 		)
@@ -177,7 +177,7 @@ func zipCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.CompressingFailed,
 			"ApplyCompress -> archive to zip failed\n"+compress.String(),
 		)

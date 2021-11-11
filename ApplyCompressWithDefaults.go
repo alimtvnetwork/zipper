@@ -27,7 +27,7 @@ func ApplyCompressWithDefaults(
 		)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.CompressingFailed,
 			"ApplyCompressWithDefaults -> archive to default failed\n"+compressWithDefaults.String(),
 		)

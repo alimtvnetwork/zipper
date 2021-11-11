@@ -31,7 +31,7 @@ func multipleFilesMd5(files []string) *errstr.Result {
 		strings.NewReader(hashCombinedString))
 
 	if err2 != nil {
-		errWp := errnew.MessagesPtr(
+		errWp := errnew.Messages.Many(
 			errtype.Hash,
 			err2.Error(),
 			"Hash Failed for",

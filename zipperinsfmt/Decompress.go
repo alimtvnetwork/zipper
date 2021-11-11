@@ -43,17 +43,17 @@ func (it *Decompress) IsValid() bool {
 
 func (it *Decompress) GetInvalidError() *errorwrapper.Wrapper {
 	if it == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "Decompress is nil")
 	}
 
 	if it.Destination == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "Decompress.Destination is nil")
 	}
 
 	if it.Options == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "Decompress.Options is nil")
 	}
 

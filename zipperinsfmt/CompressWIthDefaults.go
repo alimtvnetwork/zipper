@@ -37,12 +37,12 @@ func (compressWithDefaults *CompressWithDefaults) IsValid() bool {
 
 func (compressWithDefaults *CompressWithDefaults) GetInvalidError() *errorwrapper.Wrapper {
 	if compressWithDefaults == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "CompressWithDefaults is nil")
 	}
 
 	if compressWithDefaults.Destination == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "CompressWithDefaults.Destination is nil")
 	}
 

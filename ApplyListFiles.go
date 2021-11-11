@@ -32,7 +32,7 @@ func ApplyListFiles(listFiles *zipperinsfmt.ListFiles) *errstr.Collection {
 	case compressformats.TarBz2:
 		return tarBz2ListFiles(listFiles)
 	default:
-		errWp := errnew.MessagesPtr(
+		errWp := errnew.Messages.Many(
 			errtype.NotSupportedOption,
 			compressformats.BasicEnumImpl.RangesInvalidMessage())
 
@@ -52,7 +52,7 @@ func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of zip failed.\n"+
 					files.String(),
@@ -78,7 +78,7 @@ func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar failed.\n"+
 					files.String(),
@@ -104,7 +104,7 @@ func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar.gz failed.\n"+
 					files.String(),
@@ -130,7 +130,7 @@ func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar.xz failed.\n"+
 					files.String(),
@@ -156,7 +156,7 @@ func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar.bz2 failed.\n"+
 					files.String(),

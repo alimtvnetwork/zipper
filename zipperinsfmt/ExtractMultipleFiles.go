@@ -43,22 +43,22 @@ func (extractMultipleFiles *ExtractMultipleFiles) IsValid() bool {
 
 func (extractMultipleFiles *ExtractMultipleFiles) GetInvalidError() *errorwrapper.Wrapper {
 	if extractMultipleFiles == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles is nil")
 	}
 
 	if extractMultipleFiles.Destination == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.Destination is nil")
 	}
 
 	if extractMultipleFiles.Options == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.Options is nil")
 	}
 
 	if extractMultipleFiles.RawConfig == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.RawConfig is nil")
 	}
 
