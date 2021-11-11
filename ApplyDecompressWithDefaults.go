@@ -38,5 +38,5 @@ func ApplyDecompressWithDefaults(
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

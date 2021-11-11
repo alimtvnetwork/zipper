@@ -60,5 +60,5 @@ func (compress *Compress) GetInvalidError() *errorwrapper.Wrapper {
 			errtype.EmptyPointerOrNullPointer, "Compress.RawConfig is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

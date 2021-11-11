@@ -46,5 +46,5 @@ func (it *DecompressWithDefaults) GetInvalidError() *errorwrapper.Wrapper {
 			errtype.EmptyPointerOrNullPointer, "DecompressWithDefaults.Destination is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

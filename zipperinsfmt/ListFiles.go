@@ -46,5 +46,5 @@ func (listFiles *ListFiles) GetInvalidError() *errorwrapper.Wrapper {
 			errtype.EmptyPointerOrNullPointer, "ListFiles.Options is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

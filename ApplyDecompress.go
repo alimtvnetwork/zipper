@@ -74,7 +74,7 @@ func zipDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -101,7 +101,7 @@ func tarDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarGZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -126,7 +126,7 @@ func tarGZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarXZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -147,7 +147,7 @@ func tarXZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarBz2Decompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -171,5 +171,5 @@ func tarBz2Decompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

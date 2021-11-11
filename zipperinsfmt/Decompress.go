@@ -57,5 +57,5 @@ func (it *Decompress) GetInvalidError() *errorwrapper.Wrapper {
 			errtype.EmptyPointerOrNullPointer, "Decompress.Options is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

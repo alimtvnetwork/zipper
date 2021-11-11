@@ -62,7 +62,7 @@ func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
@@ -88,7 +88,7 @@ func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
@@ -114,7 +114,7 @@ func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
@@ -140,7 +140,7 @@ func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
@@ -166,6 +166,6 @@ func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }

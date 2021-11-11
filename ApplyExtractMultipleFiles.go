@@ -62,7 +62,7 @@ func zipExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *e
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -92,7 +92,7 @@ func tarExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *e
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarGZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -118,7 +118,7 @@ func tarGZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) 
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarXZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -142,7 +142,7 @@ func tarXZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) 
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarBz2ExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -166,5 +166,5 @@ func tarBz2ExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles)
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

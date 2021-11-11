@@ -46,5 +46,5 @@ func (compressWithDefaults *CompressWithDefaults) GetInvalidError() *errorwrappe
 			errtype.EmptyPointerOrNullPointer, "CompressWithDefaults.Destination is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

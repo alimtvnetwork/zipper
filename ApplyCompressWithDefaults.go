@@ -33,5 +33,5 @@ func ApplyCompressWithDefaults(
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

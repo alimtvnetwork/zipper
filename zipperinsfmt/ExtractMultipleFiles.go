@@ -62,5 +62,5 @@ func (extractMultipleFiles *ExtractMultipleFiles) GetInvalidError() *errorwrappe
 			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.RawConfig is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
