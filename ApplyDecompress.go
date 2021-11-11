@@ -1,8 +1,6 @@
 package zipper
 
 import (
-	"os"
-
 	"github.com/mholt/archiver/v3"
 	"gitlab.com/evatix-go/errorwrapper"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
@@ -18,17 +16,12 @@ func ApplyDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 		return decompress.GetInvalidError()
 	}
 
-	if decompress.IsClearDir {
-		err := os.RemoveAll(
-			pathjoin.JoinNormalized(
-				decompress.Destination.PrefixDir,
-				decompress.Destination.OutputDir,
-			),
-		)
+	clearErr := removeExistingPathOnCondition(
+		decompress.IsClearDir,
+		decompress)
 
-		if err != nil {
-			return errnew.ErrPtr(err)
-		}
+	if clearErr.HasError() {
+		return clearErr
 	}
 
 	switch decompress.Options.Format {
@@ -43,7 +36,7 @@ func ApplyDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 	case compressformats.TarBz2:
 		return tarBz2Decompress(decompress)
 	default:
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.NotSupportedOption,
 			compressformats.BasicEnumImpl.RangesInvalidMessage())
 	}
@@ -68,13 +61,13 @@ func zipDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.DecompressingFailed,
 			"ApplyDecompress -> decompress of zip failed\n"+decompress.String(),
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -95,13 +88,13 @@ func tarDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.DecompressingFailed,
 			"ApplyDecompress -> decompress of tar failed\n"+decompress.String(),
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarGZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -120,13 +113,13 @@ func tarGZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.DecompressingFailed,
 			"ApplyDecompress -> decompress of tar.gz failed\n"+decompress.String(),
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarXZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -141,13 +134,13 @@ func tarXZDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.DecompressingFailed,
 			"ApplyDecompress -> decompress of tar.xz failed\n"+decompress.String(),
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarBz2Decompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
@@ -165,11 +158,11 @@ func tarBz2Decompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper
 	)
 
 	if err != nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.DecompressingFailed,
 			"ApplyDecompress -> decompress of tar.bz2 failed\n"+decompress.String(),
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

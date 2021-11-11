@@ -32,11 +32,11 @@ func ApplyDecompressWithDefaults(
 		// 		"Decompress -> decompress to default failed.\n" +
 		// 			decompressWithDefaults.String(),
 		// 	)
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.DecompressingFailed,
 			"ApplyDecompressWithDefaults -> decompress to default failed\n"+decompressWithDefaults.String(),
 		)
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

@@ -17,10 +17,11 @@ type DecompressWithDefaults struct {
 func (it *DecompressWithDefaults) String() string {
 	inBytes, err := json.Marshal(it)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
-			"DecompressWithDefaults -> String -> error in Marshalling").String()
+			"DecompressWithDefaults -> String -> error in Marshalling").
+			String()
 	}
 
 	return string(inBytes) + constants.NewLineUnix
@@ -37,14 +38,14 @@ func (it *DecompressWithDefaults) IsValid() bool {
 
 func (it *DecompressWithDefaults) GetInvalidError() *errorwrapper.Wrapper {
 	if it == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "DecompressWithDefaults is nil")
 	}
 
 	if it.Destination == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "DecompressWithDefaults.Destination is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

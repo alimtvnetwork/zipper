@@ -22,7 +22,7 @@ type Decompress struct {
 func (it *Decompress) String() string {
 	inBytes, err := json.Marshal(it)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"Decompress -> String -> error in Marshalling").String()
@@ -43,19 +43,19 @@ func (it *Decompress) IsValid() bool {
 
 func (it *Decompress) GetInvalidError() *errorwrapper.Wrapper {
 	if it == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "Decompress is nil")
 	}
 
 	if it.Destination == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "Decompress.Destination is nil")
 	}
 
 	if it.Options == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "Decompress.Options is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

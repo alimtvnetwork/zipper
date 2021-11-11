@@ -32,16 +32,16 @@ func ApplyListFiles(listFiles *zipperinsfmt.ListFiles) *errstr.Collection {
 	case compressformats.TarBz2:
 		return tarBz2ListFiles(listFiles)
 	default:
-		errWp := errnew.MessagesPtr(
+		errWp := errnew.Messages.Many(
 			errtype.NotSupportedOption,
 			compressformats.BasicEnumImpl.RangesInvalidMessage())
 
-		return errstr.EmptyCollectionUsingError(errWp)
+		return errstr.New.Collection.ErrorWrapper(errWp)
 	}
 }
 
 func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultZip.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -52,7 +52,7 @@ func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of zip failed.\n"+
 					files.String(),
@@ -62,12 +62,12 @@ func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
 func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTar.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -78,7 +78,7 @@ func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar failed.\n"+
 					files.String(),
@@ -88,12 +88,12 @@ func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
 func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarGz.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -104,7 +104,7 @@ func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar.gz failed.\n"+
 					files.String(),
@@ -114,12 +114,12 @@ func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
 func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarXz.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -130,7 +130,7 @@ func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar.xz failed.\n"+
 					files.String(),
@@ -140,12 +140,12 @@ func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }
 
 func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarBz2.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -156,7 +156,7 @@ func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 	if err != nil {
 		return &errstr.Collection{
 			Collection: nil,
-			ErrorWrapper: errnew.MessagesPtr(
+			ErrorWrapper: errnew.Messages.Many(
 				errtype.FileAccess,
 				"ApplyListFiles -> listing of tar.bz2 failed.\n"+
 					files.String(),
@@ -166,6 +166,6 @@ func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 
 	return &errstr.Collection{
 		Collection:   strCollection,
-		ErrorWrapper: errnew.EmptyPtr,
+		ErrorWrapper: nil,
 	}
 }

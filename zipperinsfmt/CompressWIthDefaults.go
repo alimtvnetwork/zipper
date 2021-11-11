@@ -17,7 +17,7 @@ type CompressWithDefaults struct {
 func (compressWithDefaults *CompressWithDefaults) String() string {
 	inBytes, err := json.Marshal(compressWithDefaults)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"CompressWithDefaults -> String -> error in Marshalling").String()
@@ -37,14 +37,14 @@ func (compressWithDefaults *CompressWithDefaults) IsValid() bool {
 
 func (compressWithDefaults *CompressWithDefaults) GetInvalidError() *errorwrapper.Wrapper {
 	if compressWithDefaults == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "CompressWithDefaults is nil")
 	}
 
 	if compressWithDefaults.Destination == nil {
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.EmptyPointerOrNullPointer, "CompressWithDefaults.Destination is nil")
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

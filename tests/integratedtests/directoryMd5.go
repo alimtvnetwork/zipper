@@ -32,13 +32,13 @@ func directoryMd5(directory string) *errstr.Result {
 	)
 
 	if err != nil {
-		errWp := errnew.PathMessages(
+		errWp := errnew.Path.Messages(
 			errtype.Hash,
 			err.Error(),
 			directory,
 			"directoryMd5 -> failed to generate hash for directory")
 
-		return errstr.ErrorWrapper(errWp)
+		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
 	hashStrings := ""
@@ -50,14 +50,14 @@ func directoryMd5(directory string) *errstr.Result {
 		strings.NewReader(hashStrings))
 
 	if err2 != nil {
-		errWp := errnew.PathMessages(
+		errWp := errnew.Path.Messages(
 			errtype.Hash,
 			err2.Error(),
 			directory,
 			"directoryMd5 -> failed to generate hash for directory")
 
-		return errstr.ErrorWrapper(errWp)
+		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
-	return errstr.EmptyErrorResult(md5Hash)
+	return errstr.New.Result.ValueOnly(md5Hash)
 }

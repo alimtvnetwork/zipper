@@ -28,7 +28,7 @@ func ExtractMultipleFiles(multipleFiles *zipperinsfmt.ExtractMultipleFiles) *err
 	case compressformats.TarBz2:
 		return tarBz2ExtractMultipleFiles(multipleFiles)
 	default:
-		return errnew.MessagesPtr(
+		return errnew.Messages.Many(
 			errtype.NotSupportedOption,
 			compressformats.BasicEnumImpl.RangesInvalidMessage())
 	}
@@ -55,14 +55,14 @@ func zipExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *e
 		)
 
 		if err != nil {
-			return errnew.MessagesPtr(
+			return errnew.Messages.Many(
 				errtype.DecompressingIssue,
 				"ExtractMultipleFiles -> extraction of "+file+" failed.\n"+extractFiles.String(),
 			)
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -85,14 +85,14 @@ func tarExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *e
 		)
 
 		if err != nil {
-			return errnew.MessagesPtr(
+			return errnew.Messages.Many(
 				errtype.DecompressingIssue,
 				"ExtractMultipleFiles -> extraction of "+file+" failed.\n"+extractFiles.String(),
 			)
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarGZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -111,14 +111,14 @@ func tarGZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) 
 		)
 
 		if err != nil {
-			return errnew.MessagesPtr(
+			return errnew.Messages.Many(
 				errtype.DecompressingIssue,
 				"ExtractMultipleFiles -> extraction of "+file+" failed.\n"+extractFiles.String(),
 			)
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarXZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -135,14 +135,14 @@ func tarXZExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) 
 		)
 
 		if err != nil {
-			return errnew.MessagesPtr(
+			return errnew.Messages.Many(
 				errtype.DecompressingIssue,
 				"ExtractMultipleFiles -> extraction of "+file+" failed.\n"+extractFiles.String(),
 			)
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }
 
 func tarBz2ExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles) *errorwrapper.Wrapper {
@@ -159,12 +159,12 @@ func tarBz2ExtractMultipleFiles(extractFiles *zipperinsfmt.ExtractMultipleFiles)
 		)
 
 		if err != nil {
-			return errnew.MessagesPtr(
+			return errnew.Messages.Many(
 				errtype.DecompressingIssue,
 				"ExtractMultipleFiles -> extraction of "+file+" failed.\n"+extractFiles.String(),
 			)
 		}
 	}
 
-	return errnew.EmptyPtr
+	return nil
 }

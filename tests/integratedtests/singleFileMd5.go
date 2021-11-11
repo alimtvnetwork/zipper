@@ -11,15 +11,15 @@ func singleFileMd5(file string) *errstr.Result {
 	md5, err := checksum.MD5sum(file)
 
 	if err != nil {
-		errWp := errnew.PathMessages(
+		errWp := errnew.Path.Messages(
 			errtype.Hash,
 			file,
 			err.Error(),
 			"singleFileMd5 -> failed to generate hash.",
 		)
 
-		return errstr.ErrorWrapper(errWp)
+		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
-	return errstr.EmptyErrorResult(md5)
+	return errstr.New.Result.ValueOnly(md5)
 }

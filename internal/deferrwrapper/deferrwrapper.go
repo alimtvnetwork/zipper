@@ -6,26 +6,26 @@ import (
 )
 
 var (
-	NilPointer         = errnew.MessagesPtr(errtype.EmptyPointerOrNullPointer)
-	ArchiveCompression = errnew.MessagesPtr(
+	NilPointer         = errnew.Messages.Many(errtype.EmptyPointerOrNullPointer)
+	ArchiveCompression = errnew.Messages.Many(
 		errtype.Execution,
 		"Archive Compression Failed ",
 	)
-	ArchiveDecompress = errnew.MessagesPtr(
+	ArchiveDecompress = errnew.Messages.Many(
 		errtype.Execution,
 		"Archive Decompress Failed ",
 	)
-	ArchiveFilesExtract = errnew.MessagesPtr(
+	ArchiveFilesExtract = errnew.Messages.Many(
 		errtype.Execution,
 		"Archive Files Extract Failed ",
 	)
-	NotSupportedFormat = errnew.MessagesPtr(
+	NotSupportedFormat = errnew.Messages.Many(
 		errtype.NotSupportedOption,
 		"Archive Format Not Supported",
 	)
-	Listing = errnew.MessagesPtr(
+	Listing = errnew.Messages.Many(
 		errtype.ReadFailed, // need better type
 		"Archive File Listing Issue",
 	)
-	InvalidInput = errnew.MessagesPtr(errtype.InvalidInput)
+	InvalidInput = errnew.Messages.Many(errtype.InvalidInput)
 )
