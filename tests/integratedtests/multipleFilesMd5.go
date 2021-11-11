@@ -40,8 +40,8 @@ func multipleFilesMd5(files []string) *errstr.Result {
 			"Files:",
 			strings.Join(files, constants.NewLineSpaceHyphenSpace))
 
-		return errstr.ErrorWrapper(errWp)
+		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
-	return errstr.EmptyErrorResult(md5Hash)
+	return errstr.New.Result.ValueOnly(md5Hash)
 }

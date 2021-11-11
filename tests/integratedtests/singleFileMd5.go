@@ -18,8 +18,8 @@ func singleFileMd5(file string) *errstr.Result {
 			"singleFileMd5 -> failed to generate hash.",
 		)
 
-		return errstr.ErrorWrapper(errWp)
+		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
-	return errstr.EmptyErrorResult(md5)
+	return errstr.New.Result.ValueOnly(md5)
 }

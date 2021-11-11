@@ -59,5 +59,5 @@ func directoryMd5(directory string) *errstr.Result {
 		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
-	return errstr.EmptyErrorResult(md5Hash)
+	return errstr.New.Result.ValueOnly(md5Hash)
 }
