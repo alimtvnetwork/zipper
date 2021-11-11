@@ -22,7 +22,7 @@ type Decompress struct {
 func (it *Decompress) String() string {
 	inBytes, err := json.Marshal(it)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"Decompress -> String -> error in Marshalling").String()

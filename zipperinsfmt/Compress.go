@@ -20,7 +20,7 @@ type Compress struct {
 func (compress *Compress) String() string {
 	inBytes, err := json.Marshal(compress)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"Compress -> String -> error in Marshalling").String()

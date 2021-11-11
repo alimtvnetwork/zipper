@@ -22,7 +22,7 @@ type ExtractMultipleFiles struct {
 func (extractMultipleFiles *ExtractMultipleFiles) String() string {
 	inBytes, err := json.Marshal(extractMultipleFiles)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"ExtractMultipleFiles -> String -> error in Marshalling").String()

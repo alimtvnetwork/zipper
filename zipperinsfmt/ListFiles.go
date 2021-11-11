@@ -17,7 +17,7 @@ type ListFiles struct {
 func (listFiles *ListFiles) String() string {
 	inBytes, err := json.Marshal(listFiles)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"ListFiles -> String -> error in Marshalling").String()

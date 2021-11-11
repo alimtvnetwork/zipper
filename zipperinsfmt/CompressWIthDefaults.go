@@ -17,7 +17,7 @@ type CompressWithDefaults struct {
 func (compressWithDefaults *CompressWithDefaults) String() string {
 	inBytes, err := json.Marshal(compressWithDefaults)
 	if err != nil {
-		return errnew.ErrorWithMessagesPtr(
+		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
 			err,
 			"CompressWithDefaults -> String -> error in Marshalling").String()
