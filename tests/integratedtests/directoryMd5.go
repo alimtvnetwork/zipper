@@ -56,7 +56,7 @@ func directoryMd5(directory string) *errstr.Result {
 			directory,
 			"directoryMd5 -> failed to generate hash for directory")
 
-		return errstr.ErrorWrapper(errWp)
+		return errstr.New.Result.ErrorWrapper(errWp)
 	}
 
 	return errstr.EmptyErrorResult(md5Hash)

@@ -11,7 +11,7 @@ func singleFileMd5(file string) *errstr.Result {
 	md5, err := checksum.MD5sum(file)
 
 	if err != nil {
-		errWp := errnew.PathMessages(
+		errWp := errnew.Path.Messages(
 			errtype.Hash,
 			file,
 			err.Error(),
