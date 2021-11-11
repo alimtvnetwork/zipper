@@ -36,12 +36,12 @@ func ApplyListFiles(listFiles *zipperinsfmt.ListFiles) *errstr.Collection {
 			errtype.NotSupportedOption,
 			compressformats.BasicEnumImpl.RangesInvalidMessage())
 
-		return errstr.EmptyCollectionUsingError(errWp)
+		return errstr.New.Collection.ErrorWrapper(errWp)
 	}
 }
 
 func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultZip.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
