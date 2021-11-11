@@ -1,8 +1,6 @@
 package zipper
 
 import (
-	"os"
-
 	"github.com/mholt/archiver/v3"
 	"gitlab.com/evatix-go/errorwrapper"
 	"gitlab.com/evatix-go/errorwrapper/errnew"
@@ -18,17 +16,12 @@ func ApplyDecompress(decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper 
 		return decompress.GetInvalidError()
 	}
 
-	if decompress.IsClearDir {
-		err := os.RemoveAll(
-			pathjoin.JoinNormalized(
-				decompress.Destination.PrefixDir,
-				decompress.Destination.OutputDir,
-			),
-		)
+	clearErr := removeExistingPathOnCondition(
+		decompress.IsClearDir,
+		decompress)
 
-		if err != nil {
-			return errnew.ErrPtr(err)
-		}
+	if clearErr.HasError() {
+		return clearErr
 	}
 
 	switch decompress.Options.Format {
