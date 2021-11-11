@@ -6,7 +6,7 @@ import (
 )
 
 func multipleFilesMd5Array(files []string) *corestr.Collection {
-	collection := corestr.NewCollection(constants.Ten)
+	collection := corestr.New.Collection.Cap(constants.Ten)
 
 	for _, file := range files {
 		result := singleFileMd5(file)

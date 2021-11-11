@@ -9,7 +9,7 @@ import (
 )
 
 func directoryMd5Array(directory string) *corestr.Collection {
-	collection := corestr.NewCollection(constants.Ten)
+	collection := corestr.New.Collection.Cap(constants.Ten)
 
 	err := filepath.Walk(
 		directory,

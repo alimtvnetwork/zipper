@@ -67,7 +67,7 @@ func zipListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 }
 
 func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTar.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -93,7 +93,7 @@ func tarListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 }
 
 func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarGz.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -119,7 +119,7 @@ func tarGZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 }
 
 func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarXz.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
@@ -145,7 +145,7 @@ func tarXZListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
 }
 
 func tarBz2ListFiles(files *zipperinsfmt.ListFiles) *errstr.Collection {
-	strCollection := corestr.NewCollection(constants.ArbitraryCapacity10)
+	strCollection := corestr.New.Collection.Cap(constants.ArbitraryCapacity10)
 	err := archiver.DefaultTarBz2.Walk(
 		files.SourcePath,
 		func(f archiver.File) error {
