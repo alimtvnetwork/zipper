@@ -29,7 +29,8 @@ func ApplyDownloadDecompress(
 		downloadDecompress.Decompress)
 
 	if downloadDecompress.HasCopyPath() {
-		copyPathErr := copyinsexec.Apply(downloadDecompress.CopyPath)
+		copyPathErr := copyinsexec.Apply(
+			downloadDecompress.CopyPath)
 		errCollection.AddWrapperPtr(copyPathErr)
 	}
 

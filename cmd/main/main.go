@@ -10,9 +10,11 @@ import (
 	"github.com/mholt/archiver/v3"
 	"gitlab.com/evatix-go/core/chmodhelper/chmodins"
 	"gitlab.com/evatix-go/core/constants"
+	"gitlab.com/evatix-go/core/filemode"
 	"gitlab.com/evatix-go/errorwrapper/errwrappers"
+	"gitlab.com/evatix-go/pathhelper/createdir"
 	"gitlab.com/evatix-go/pathhelper/pathinsfmt"
-
+	"gitlab.com/evatix-go/pathhelper/pathjoin"
 	"gitlab.com/evatix-go/zipper"
 	"gitlab.com/evatix-go/zipper/compressformats"
 	"gitlab.com/evatix-go/zipper/compresslevels"
@@ -44,12 +46,29 @@ func main() {
 }
 
 func applyDownloadDecompressTest() {
+	createdir.RemoveCreateAll(
+		true,
+		false,
+		true,
+		true,
+		defaultRunDir,
+		filemode.DirDefault)
+
+	zipFileName := "cimux.zip"
+	zipOutDirName := "zip-out"
+	zipOutDirPath := pathjoin.JoinNormalized(
+		defaultRunDir, zipOutDirName)
+
+	zipCopiedDirPath := pathjoin.JoinNormalized(
+		defaultRunDir,
+		"zip-copied")
+
 	// https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip
 	ins := &zipperinsfmt.DownloadDecompress{
 		Download: &pathinsfmt.Download{
 			Url:              "https://gitlab.com/evatix-go/public-content/uploads/21708626d1899371373cb5b8e70a724e/cimux-ins.zip",
-			Destination:      "/home/a/cim-test/",
-			FileName:         "cimux.zip",
+			Destination:      defaultRunDir,
+			FileName:         zipFileName,
 			ParallelRequests: constants.Capacity2,
 			MaxRetries:       constants.Capacity2,
 			IsCreateDir:      true,
@@ -58,11 +77,11 @@ func applyDownloadDecompressTest() {
 			IsSkipOnExist:    false,
 		},
 		Decompress: &zipperinsfmt.Decompress{
-			SourcePath: "/home/a/cim-test/cimux.zip",
+			SourcePath: pathjoin.JoinNormalized(defaultRunDir, zipFileName),
 			IsClearDir: true,
 			Destination: &zipperinsfmt.Destination{
-				PrefixDir: "/home/a/cim-test/",
-				OutputDir: "zipout",
+				PrefixDir: pathjoin.JoinNormalized(defaultRunDir, "dest"),
+				OutputDir: zipOutDirName,
 			},
 			Options: &zipperinsfmt.Options{
 				Format:           compressformats.Zip,
@@ -79,8 +98,8 @@ func applyDownloadDecompressTest() {
 		CopyPath: &pathinsfmt.CopyPath{
 			SourceDestinationPlusCompiled: pathinsfmt.SourceDestinationPlusCompiled{
 				BaseSourceDestination: pathinsfmt.BaseSourceDestination{
-					Source:      "/home/a/cim-test/zipout",
-					Destination: "/home/a/cim-test/zipout_copied",
+					Source:      zipOutDirPath,
+					Destination: zipCopiedDirPath,
 				},
 			},
 			Options: &pathinsfmt.CopyPathOptions{
@@ -95,7 +114,7 @@ func applyDownloadDecompressTest() {
 						AllDiffPaths: []pathinsfmt.AllDiffPaths{
 							{
 								Paths: []string{
-									"/home/a/cim-test/zipout_copied",
+									zipCopiedDirPath,
 								},
 								IsNormalizeApply: true,
 							},
@@ -125,6 +144,7 @@ func applyDownloadDecompressTest() {
 	zipper.ApplyDownloadDecompress(ins, errCollection)
 	errCollection.HandleError()
 }
+
 func applyCompressTest() {
 	ins := &zipperinsfmt.Compress{
 		SourcePaths: []string{
