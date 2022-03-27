@@ -19,8 +19,8 @@ type ExtractMultipleFiles struct {
 	RawConfig   *RawConfig   `json:"RawConfig"`
 }
 
-func (extractMultipleFiles *ExtractMultipleFiles) String() string {
-	inBytes, err := json.Marshal(extractMultipleFiles)
+func (it *ExtractMultipleFiles) String() string {
+	inBytes, err := json.Marshal(it)
 	if err != nil {
 		return errnew.Error.TypeMessages(
 			errtype.Marshalling,
@@ -31,35 +31,43 @@ func (extractMultipleFiles *ExtractMultipleFiles) String() string {
 	return string(inBytes) + constants.NewLineUnix
 }
 
-func (extractMultipleFiles *ExtractMultipleFiles) IsInvalid() bool {
-	return extractMultipleFiles == nil ||
-		extractMultipleFiles.Destination == nil ||
-		extractMultipleFiles.Options == nil || extractMultipleFiles.RawConfig == nil
+func (it *ExtractMultipleFiles) IsInvalid() bool {
+	return it == nil ||
+		it.Destination == nil ||
+		it.Options == nil || it.RawConfig == nil
 }
 
-func (extractMultipleFiles *ExtractMultipleFiles) IsValid() bool {
-	return !extractMultipleFiles.IsInvalid()
+func (it *ExtractMultipleFiles) IsValid() bool {
+	return !it.IsInvalid()
 }
 
-func (extractMultipleFiles *ExtractMultipleFiles) GetInvalidError() *errorwrapper.Wrapper {
-	if extractMultipleFiles == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles is nil")
+func (it *ExtractMultipleFiles) GetInvalidError() *errorwrapper.Wrapper {
+	if it == nil {
+		return errnew.Null.
+			WithMessage(
+				"it is nil",
+				it)
 	}
 
-	if extractMultipleFiles.Destination == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.Destination is nil")
+	if it.Destination == nil {
+		return errnew.Null.
+			WithMessage(
+				"it.Destination is nil",
+				it.Destination)
 	}
 
-	if extractMultipleFiles.Options == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.Options is nil")
+	if it.Options == nil {
+		return errnew.Null.
+			WithMessage(
+				"it.Options is nil",
+				it.Options)
 	}
 
-	if extractMultipleFiles.RawConfig == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "ExtractMultipleFiles.RawConfig is nil")
+	if it.RawConfig == nil {
+		return errnew.Null.
+			WithMessage(
+				"it.RawConfig is nil",
+				it.RawConfig)
 	}
 
 	return nil

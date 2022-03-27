@@ -2,7 +2,7 @@ package compressformats
 
 import (
 	"gitlab.com/evatix-go/core/coredata/corejson"
-	"gitlab.com/evatix-go/core/coreinterface"
+	"gitlab.com/evatix-go/core/coreinterface/enuminf"
 )
 
 type Variant byte
@@ -13,108 +13,252 @@ const (
 	TarGZ
 	TarXZ
 	TarBz2
+	Invalid
 )
 
-func (v Variant) Value() byte {
-	return byte(v)
+func (it Variant) IsZip() bool {
+	return it == Zip
 }
 
-func (v Variant) IsZip() bool {
-	return v == Zip
+func (it Variant) IsTar() bool {
+	return it == Tar
 }
 
-func (v Variant) IsTar() bool {
-	return v == Tar
+func (it Variant) IsTarGZ() bool {
+	return it == TarGZ
 }
 
-func (v Variant) IsTarGZ() bool {
-	return v == TarGZ
+func (it Variant) IsTarXZ() bool {
+	return it == TarXZ
 }
 
-func (v Variant) IsTarXZ() bool {
-	return v == TarXZ
+func (it Variant) IsTarBz2() bool {
+	return it == TarBz2
 }
 
-func (v Variant) IsTarBz2() bool {
-	return v == TarBz2
+func (it Variant) ValueUInt16() uint16 {
+	return uint16(it)
 }
 
-func Min() Variant {
-	return Zip
+func (it Variant) AllNameValues() []string {
+	return BasicEnumImpl.AllNameValues()
 }
 
-func Max() Variant {
-	return TarBz2
+func (it Variant) OnlySupportedErr(names ...string) error {
+	return BasicEnumImpl.OnlySupportedErr(names...)
 }
 
-func (v Variant) NameValue() string {
-	return BasicEnumImpl.NameWithValue(v)
+func (it Variant) OnlySupportedMsgErr(message string, names ...string) error {
+	return BasicEnumImpl.OnlySupportedMsgErr(message, names...)
 }
 
-func (v Variant) String() string {
-	return ranges[v]
+func (it Variant) IntegerEnumRanges() []int {
+	return BasicEnumImpl.IntegerEnumRanges()
 }
 
-func (v Variant) Name() string {
-	return BasicEnumImpl.ToEnumString(v.Value())
+func (it Variant) MinMaxAny() (min, max interface{}) {
+	return BasicEnumImpl.MinMaxAny()
 }
 
-func (v Variant) ToNumberString() string {
-	return BasicEnumImpl.ToNumberString(v.Value())
+func (it Variant) MinValueString() string {
+	return BasicEnumImpl.MinValueString()
 }
 
-func (v Variant) RangeNamesCsv() string {
-	return BasicEnumImpl.RangeNamesCsv()
+func (it Variant) MaxValueString() string {
+	return BasicEnumImpl.MaxValueString()
 }
 
-func (v Variant) TypeName() string {
-	return BasicEnumImpl.TypeName()
+func (it Variant) MaxInt() int {
+	return BasicEnumImpl.MaxInt()
 }
 
-func (v *Variant) AsBasicEnumContractsBinder() coreinterface.BasicEnumContractsBinder {
-	return v
+func (it Variant) MinInt() int {
+	return BasicEnumImpl.MinInt()
 }
 
-func (v Variant) UnmarshallEnumToValue(jsonUnmarshallingValue []byte) (byte, error) {
-	return BasicEnumImpl.UnmarshallToValue(
-		false,
-		jsonUnmarshallingValue)
+func (it Variant) RangesDynamicMap() map[string]interface{} {
+	return BasicEnumImpl.RangesDynamicMap()
 }
 
-func (v Variant) MaxByte() byte {
-	return BasicEnumImpl.Max()
+func (it Variant) Value() byte {
+	return byte(it)
 }
 
-func (v Variant) MinByte() byte {
-	return BasicEnumImpl.Min()
+func (it Variant) IsAnyNamesOf(names ...string) bool {
+	return BasicEnumImpl.IsAnyNamesOf(it.ValueByte(), names...)
 }
 
-func (v Variant) ValueByte() byte {
-	return v.Value()
+func (it Variant) ValueInt() int {
+	return int(it)
 }
 
-func (v Variant) RangesByte() []byte {
-	return v.RangesByte()
+func (it Variant) IsAnyValuesEqual(anyByteValues ...byte) bool {
+	return BasicEnumImpl.IsAnyOf(it.ValueByte(), anyByteValues...)
 }
 
-func (v *Variant) UnmarshalJSON(data []byte) error {
-	val, err := v.UnmarshallEnumToValue(data)
+func (it Variant) IsByteValueEqual(value byte) bool {
+	return it.ValueByte() == value
+}
+
+func (it Variant) IsNameEqual(name string) bool {
+	return it.Name() == name
+}
+
+func (it Variant) IsValueEqual(value byte) bool {
+	return it.ValueByte() == value
+}
+
+func (it Variant) ValueInt8() int8 {
+	return int8(it)
+}
+
+func (it Variant) ValueInt16() int16 {
+	return int16(it)
+}
+
+func (it Variant) ValueInt32() int32 {
+	return int32(it)
+}
+
+func (it Variant) ValueString() string {
+	return it.ToNumberString()
+}
+
+func (it Variant) Format(format string) (compiled string) {
+	return BasicEnumImpl.Format(format, it.ValueByte())
+}
+
+func (it Variant) EnumType() enuminf.EnumTyper {
+	return BasicEnumImpl.EnumType()
+}
+
+func (it Variant) Name() string {
+	return BasicEnumImpl.ToEnumString(it.ValueByte())
+}
+
+func (it Variant) ToNumberString() string {
+	return BasicEnumImpl.ToNumberString(it.ValueByte())
+}
+
+func (it Variant) MarshalJSON() ([]byte, error) {
+	return BasicEnumImpl.ToEnumJsonBytes(it.ValueByte())
+}
+
+func (it *Variant) UnmarshalJSON(data []byte) error {
+	dataConv, err := it.UnmarshallEnumToValue(
+		data)
 
 	if err == nil {
-		*v = Variant(val)
+		*it = Variant(dataConv)
 	}
 
 	return err
 }
 
-func (v *Variant) MarshalJSON() ([]byte, error) {
-	return BasicEnumImpl.ToEnumJsonBytes(v.Value()), nil
+func (it Variant) RangeNamesCsv() string {
+	return BasicEnumImpl.RangeNamesCsv()
 }
 
-func (v *Variant) AsJsonMarshaller() corejson.JsonMarshaller {
-	return v
+func (it Variant) TypeName() string {
+	return BasicEnumImpl.TypeName()
 }
 
-func (v *Variant) AsBasicByteEnumContractsBinder() coreinterface.BasicByteEnumContractsBinder {
-	return v
+func (it Variant) IsEqual(level Variant) bool {
+	return level == it
+}
+
+func (it Variant) IsAboveOrEqual(level Variant) bool {
+	return level.ValueByte() >= it.ValueByte()
+}
+
+func (it Variant) IsLowerOrEqual(level Variant) bool {
+	return level.ValueByte() <= it.ValueByte()
+}
+
+func (it Variant) IsInvalid() bool {
+	return it == Invalid
+}
+
+func (it Variant) IsValid() bool {
+	return it != Invalid
+}
+
+func (it Variant) IsAnyOf(anyOfItems ...Variant) bool {
+	for _, item := range anyOfItems {
+		if item == it {
+			return true
+		}
+	}
+
+	return false
+}
+
+func (it Variant) UnmarshallEnumToValue(
+	jsonUnmarshallingValue []byte,
+) (byte, error) {
+	return BasicEnumImpl.UnmarshallToValue(
+		true,
+		jsonUnmarshallingValue)
+}
+
+func (it Variant) MaxByte() byte {
+	return BasicEnumImpl.Max()
+}
+
+func (it Variant) MinByte() byte {
+	return BasicEnumImpl.Min()
+}
+
+func (it Variant) ValueByte() byte {
+	return byte(it)
+}
+
+func (it Variant) RangesByte() []byte {
+	return BasicEnumImpl.Ranges()
+}
+
+func (it Variant) NameValue() string {
+	return BasicEnumImpl.NameWithValue(it)
+}
+
+func (it Variant) String() string {
+	return BasicEnumImpl.ToEnumString(it.ValueByte())
+}
+
+func (it *Variant) JsonParseSelfInject(jsonResult *corejson.Result) error {
+	err := jsonResult.Unmarshal(it)
+
+	return err
+}
+
+func (it Variant) Json() corejson.Result {
+	return corejson.New(it)
+}
+
+func (it Variant) JsonPtr() *corejson.Result {
+	return corejson.NewPtr(it)
+}
+
+func (it Variant) AsJsonContractsBinder() corejson.JsonContractsBinder {
+	return &it
+}
+
+func (it Variant) AsJsoner() corejson.Jsoner {
+	return it
+}
+
+func (it Variant) AsJsonMarshaller() corejson.JsonMarshaller {
+	return &it
+}
+
+func (it Variant) AsBasicByteEnumContractsBinder() enuminf.BasicByteEnumContractsBinder {
+	return &it
+}
+
+func (it Variant) AsBasicEnumContractsBinder() enuminf.BasicEnumContractsBinder {
+	return &it
+}
+
+func (it Variant) ToPtr() *Variant {
+	return &it
 }

@@ -41,23 +41,34 @@ func (compress *Compress) IsValid() bool {
 
 func (compress *Compress) GetInvalidError() *errorwrapper.Wrapper {
 	if compress == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "Compress is nil")
+		return errnew.
+			Null.
+			WithMessage(
+				"compress is nil",
+				compress)
 	}
 
 	if compress.Destination == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "Compress.Destination is nil")
+		return errnew.Null.
+			WithMessage(
+				"Compress.Destination is nil",
+				compress.Destination)
 	}
 
 	if compress.Options == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "Compress.Options is nil")
+		return errnew.
+			Null.
+			WithMessage(
+				"compress.options is nil",
+				compress.Destination)
 	}
 
 	if compress.RawConfig == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "Compress.RawConfig is nil")
+		return errnew.
+			Null.
+			WithMessage(
+				"compress.rawConfig is nil",
+				compress.RawConfig)
 	}
 
 	return nil

@@ -37,13 +37,17 @@ func (listFiles *ListFiles) IsValid() bool {
 
 func (listFiles *ListFiles) GetInvalidError() *errorwrapper.Wrapper {
 	if listFiles == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "ListFiles is nil")
+		return errnew.Null.
+			WithMessage(
+				"listFiles is nil",
+				listFiles)
 	}
 
 	if listFiles.Options == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "ListFiles.Options is nil")
+		return errnew.Null.
+			WithMessage(
+				"listFiles.Options is nil",
+				listFiles.Options)
 	}
 
 	return nil

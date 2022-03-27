@@ -45,7 +45,7 @@ func tarBz2Compress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 
 	tarBz2 := archiver.TarBz2{
 		Tar:              tar,
-		CompressionLevel: compress.Options.CompressionLevel.Int(),
+		CompressionLevel: compress.Options.CompressionLevel.ValueInt(),
 	}
 
 	err := tarBz2.Archive(
@@ -108,7 +108,7 @@ func tarGZCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 
 	tarGZ := archiver.TarGz{
 		Tar:              tar,
-		CompressionLevel: compress.Options.CompressionLevel.Int(),
+		CompressionLevel: compress.Options.CompressionLevel.ValueInt(),
 		SingleThreaded:   compress.RawConfig.IsSingleThreadedCompress,
 	}
 
@@ -159,7 +159,7 @@ func tarCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 
 func zipCompress(compress *zipperinsfmt.Compress) *errorwrapper.Wrapper {
 	zip := archiver.Zip{
-		CompressionLevel:       compress.Options.CompressionLevel.Int(),
+		CompressionLevel:       compress.Options.CompressionLevel.ValueInt(),
 		OverwriteExisting:      compress.Overwrite.IsForceWrite,
 		MkdirAll:               compress.RawConfig.IsMkdirAll,
 		SelectiveCompression:   compress.RawConfig.IsSelectiveCompression,

@@ -27,6 +27,7 @@ var (
 		Best:          "Best",
 		Fast:          "Fast",
 		NoCompression: "NoCompression",
+		Invalid:       "Invalid",
 	}
 
 	stringRangesMap = map[string]Variant{
@@ -50,8 +51,7 @@ var (
 		flate.NoCompression:      NoCompression,
 	}
 
-	BasicEnumImpl = enumimpl.NewBasicInt8UsingIndexedSlice(
+	BasicEnumImpl = enumimpl.New.BasicInt8.UsingTypeSlice(
 		coredynamic.TypeName(Default),
-		stringRanges[:],
-	)
+		stringRanges[:])
 )

@@ -38,13 +38,17 @@ func (it *DecompressWithDefaults) IsValid() bool {
 
 func (it *DecompressWithDefaults) GetInvalidError() *errorwrapper.Wrapper {
 	if it == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "DecompressWithDefaults is nil")
+		return errnew.Null.
+			WithMessage(
+				"DecompressWithDefaults is nil",
+				it)
 	}
 
 	if it.Destination == nil {
-		return errnew.Messages.Many(
-			errtype.EmptyPointerOrNullPointer, "DecompressWithDefaults.Destination is nil")
+		return errnew.Null.
+			WithMessage(
+				"DecompressWithDefaults.Destination is nil",
+				it)
 	}
 
 	return nil
