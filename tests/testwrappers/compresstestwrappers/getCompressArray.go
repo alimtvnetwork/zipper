@@ -1,8 +1,8 @@
 package compresstestwrappers
 
 import (
-	"gitlab.com/evatix-go/zipper/compressformats"
-	"gitlab.com/evatix-go/zipper/compresslevels"
+	"gitlab.com/evatix-go/enum/compressformats"
+	"gitlab.com/evatix-go/enum/compresslevels"
 	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 
