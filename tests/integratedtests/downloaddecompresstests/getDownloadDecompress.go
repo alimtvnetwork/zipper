@@ -5,8 +5,8 @@ import (
 	"gitlab.com/evatix-go/core/constants"
 	"gitlab.com/evatix-go/pathhelper/pathinsfmt"
 
-	"gitlab.com/evatix-go/zipper/compressformats"
-	"gitlab.com/evatix-go/zipper/compresslevels"
+	"gitlab.com/evatix-go/enum/compressformats"
+	"gitlab.com/evatix-go/enum/compresslevels"
 	"gitlab.com/evatix-go/zipper/tests/testwrappers/downloaddecompresstestwrappers"
 	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )

@@ -22,11 +22,11 @@ func Test_PathModifiers(t *testing.T) {
 	locations := []string{downloaddecompresstestwrappers.CopyTo}
 	rwx := downloaddecompresstestwrappers.RWXAll
 	// 2. Act
-	err := chmodhelper.VerifyChmodLocationsUsingPartialRwx(
+	err := chmodhelper.ChmodVerify.PathsUsingPartialRwxOptions(
 		true,
 		true,
 		rwx,
-		locations,
+		locations...,
 	)
 
 	// 3. Assert

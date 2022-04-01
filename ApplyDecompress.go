@@ -7,7 +7,7 @@ import (
 	"gitlab.com/evatix-go/errorwrapper/errtype"
 	"gitlab.com/evatix-go/pathhelper/pathjoin"
 
-	"gitlab.com/evatix-go/zipper/compressformats"
+	"gitlab.com/evatix-go/enum/compressformats"
 	"gitlab.com/evatix-go/zipper/zipperinsfmt"
 )
 

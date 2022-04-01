@@ -6,8 +6,8 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"gitlab.com/evatix-go/core/constants"
 
+	"gitlab.com/evatix-go/enum/compressformats"
 	"gitlab.com/evatix-go/zipper"
-	"gitlab.com/evatix-go/zipper/compressformats"
 	"gitlab.com/evatix-go/zipper/internal/strhelperinternal"
 	"gitlab.com/evatix-go/zipper/tests/testwrappers/compresstestwrappers"
 )

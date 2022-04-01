@@ -9,7 +9,8 @@ import (
 
 func removeExistingPathOnCondition(
 	isClear bool,
-	decompress *zipperinsfmt.Decompress) *errorwrapper.Wrapper {
+	decompress *zipperinsfmt.Decompress,
+) *errorwrapper.Wrapper {
 	if !isClear {
 		return nil
 	}
