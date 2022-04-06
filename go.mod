@@ -6,10 +6,10 @@ require (
 	github.com/codingsince1985/checksum v1.1.0
 	github.com/mholt/archiver/v3 v3.5.1
 	github.com/smartystreets/goconvey v1.7.2
-	gitlab.com/evatix-go/core v1.3.34
-	gitlab.com/evatix-go/enum v0.2.7
-	gitlab.com/evatix-go/errorwrapper v1.0.7
-	gitlab.com/evatix-go/pathhelper v0.6.6
+	gitlab.com/evatix-go/core v1.3.38
+	gitlab.com/evatix-go/enum v0.3.1
+	gitlab.com/evatix-go/errorwrapper v1.1.2
+	gitlab.com/evatix-go/pathhelper v0.7.1
 )
 
 require (
